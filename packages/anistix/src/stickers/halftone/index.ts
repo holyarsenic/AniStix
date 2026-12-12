@@ -1,14 +1,10 @@
 export {
   Jinx,
   jinxSrc,
-  Kiri,
-  kiriSrc,
   Nyx,
   nyxSrc,
+  PixelPop,
+  pixelPopSrc,
   Snap,
   snapSrc,
-  Vex,
-  vexSrc,
-  Wraith,
-  wraithSrc,
 } from "./HalftoneStickers";

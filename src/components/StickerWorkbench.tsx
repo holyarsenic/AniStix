@@ -2,25 +2,33 @@
 
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import {
-  Arcane,
+  AshenVow,
   BestLife,
+  Buffering,
+  Dreadveil,
+  Duskguard,
   GitBotError,
   GitBotLove,
   GitBotWave,
+  GraveSilk,
   HelpingTheWeak,
+  HollowBell,
   Huh,
+  IronHush,
   Jinx,
+  Kickflip,
   Kiri,
   LiveOrDie,
   MyEnemiesAreMany,
   Nah,
   NahLarp,
+  NoodlePanic,
   Nyx,
-  RooftopEcho,
+  Pitstop,
+  PixelPop,
+  QuietCode,
   Snap,
   StrawHat,
-  Vex,
-  VioletGaze,
   Wraith,
   type StickerProps,
 } from "anistix";
@@ -28,7 +36,7 @@ import { CopyButton } from "./CopyButton";
 
 type StageBackground = "paper" | "studio" | "grid";
 
-type StickerPack = "arcane" | "halftone" | "logos" | "punchlines" | "git-bot";
+type StickerPack = "dev" | "ronin" | "halftone" | "logos" | "punchlines" | "git-bot";
 
 interface StickerItem {
   id: string;
@@ -40,15 +48,23 @@ interface StickerItem {
 }
 
 const STICKERS: StickerItem[] = [
-  { id: "arcane", name: "Arcane", componentName: "Arcane", category: "character", pack: "arcane", component: Arcane },
-  { id: "rooftop-echo", name: "Rooftop Echo", componentName: "RooftopEcho", category: "character", pack: "arcane", component: RooftopEcho },
-  { id: "violet-gaze", name: "Violet Gaze", componentName: "VioletGaze", category: "character", pack: "arcane", component: VioletGaze },
-  { id: "jinx", name: "Jinx", componentName: "Jinx", category: "character", pack: "halftone", component: Jinx },
-  { id: "vex", name: "Vex", componentName: "Vex", category: "halftone", pack: "halftone", component: Vex },
+  { id: "buffering", name: "Buffering", componentName: "Buffering", category: "developer coder", pack: "dev", component: Buffering },
+  { id: "quiet-code", name: "Quiet Code", componentName: "QuietCode", category: "developer coder", pack: "dev", component: QuietCode },
+  { id: "noodle-panic", name: "Noodle Panic", componentName: "NoodlePanic", category: "developer coder", pack: "dev", component: NoodlePanic },
+  { id: "kickflip", name: "Kickflip", componentName: "Kickflip", category: "chill", pack: "dev", component: Kickflip },
+  { id: "pitstop", name: "Pitstop", componentName: "Pitstop", category: "chill", pack: "dev", component: Pitstop },
+  { id: "ashen-vow", name: "Ashen Vow", componentName: "AshenVow", category: "warrior", pack: "ronin", component: AshenVow },
+  { id: "dreadveil", name: "Dreadveil", componentName: "Dreadveil", category: "warrior", pack: "ronin", component: Dreadveil },
+  { id: "duskguard", name: "Duskguard", componentName: "Duskguard", category: "warrior", pack: "ronin", component: Duskguard },
+  { id: "grave-silk", name: "Grave Silk", componentName: "GraveSilk", category: "warrior", pack: "ronin", component: GraveSilk },
+  { id: "hollow-bell", name: "Hollow Bell", componentName: "HollowBell", category: "warrior", pack: "ronin", component: HollowBell },
+  { id: "iron-hush", name: "Iron Hush", componentName: "IronHush", category: "warrior", pack: "ronin", component: IronHush },
+  { id: "kiri", name: "Kiri", componentName: "Kiri", category: "warrior", pack: "ronin", component: Kiri },
+  { id: "wraith", name: "Wraith", componentName: "Wraith", category: "warrior", pack: "ronin", component: Wraith },
+  { id: "jinx", name: "Jinx", componentName: "Jinx", category: "halftone", pack: "halftone", component: Jinx },
   { id: "nyx", name: "Nyx", componentName: "Nyx", category: "halftone", pack: "halftone", component: Nyx },
   { id: "snap", name: "Snap", componentName: "Snap", category: "reaction", pack: "halftone", component: Snap },
-  { id: "kiri", name: "Kiri", componentName: "Kiri", category: "halftone", pack: "halftone", component: Kiri },
-  { id: "wraith", name: "Wraith", componentName: "Wraith", category: "halftone", pack: "halftone", component: Wraith },
+  { id: "pixel-pop", name: "Pixel Pop", componentName: "PixelPop", category: "halftone", pack: "halftone", component: PixelPop },
   { id: "nah", name: "Nah", componentName: "Nah", category: "punchline", pack: "punchlines", component: Nah },
   { id: "live-or-die", name: "Live or Die", componentName: "LiveOrDie", category: "punchline", pack: "punchlines", component: LiveOrDie },
   { id: "helping-the-weak", name: "Helping the Weak", componentName: "HelpingTheWeak", category: "punchline", pack: "punchlines", component: HelpingTheWeak },
@@ -64,7 +80,8 @@ const STICKERS: StickerItem[] = [
 
 const PACKS: Array<{ id: "all" | StickerPack; label: string }> = [
   { id: "all", label: "All" },
-  { id: "arcane", label: "Arcane" },
+  { id: "dev", label: "Dev Life" },
+  { id: "ronin", label: "Ronin" },
   { id: "halftone", label: "Halftone" },
   { id: "logos", label: "Logos" },
   { id: "punchlines", label: "Punchlines" },
