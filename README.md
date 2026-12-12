@@ -290,16 +290,6 @@ AniStix/
 ├── src/                # Web app and workbench
 ├── package.json
 └── pnpm-workspace.yaml
-```
-
-## [07] // CREDITS
-
-Package License: **MIT**
-
-Third-party characters and artwork may have separate rights.
-
-Inspired by [Stick It Up](https://stickitupx.com).
-
 ---
 
 <div align="center">
