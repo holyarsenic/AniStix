@@ -64,7 +64,6 @@
     "module": "./dist/index.mjs",
     "types": "./dist/index.d.ts",
     "exports": {
-      "./stickers/*.webp": "./src/assets/*.webp",
       ".": {
         "types": "./dist/index.d.ts",
         "import": "./dist/index.mjs",
@@ -74,7 +73,6 @@
   },
   "files": [
     "dist",
-    "src/assets",
     "README.md"
   ],
   "scripts": {
