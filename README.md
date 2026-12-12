@@ -33,8 +33,8 @@ Browse expressive characters, anime punchlines, logos and developer-themed stick
 
 | PACK | COMPONENTS |
 | :--- | :--- |
-| ✦ Characters | `Arcane`, `Jinx`, `Vex`, `Nyx`, `Snap` |
-| ✦ Sword | `Kiri`, `Wraith` |
+| ✦ Arcane | `Arcane` |
+| ✦ Halftone | `Jinx`, `Vex`, `Nyx`, `Snap`, `Kiri`, `Wraith` |
 | ✦ Logos | `StrawHat` |
 | ✦ Punchlines | `Nah`, `Huh`, `NahLarp`, `LiveOrDie`, `BestLife`, `HelpingTheWeak`, `MyEnemiesAreMany` |
 | ✦ Git Bot | `GitBotWave`, `GitBotError`, `GitBotLove` |
@@ -66,14 +66,14 @@ npm install anistix
 
 ```tsx
 import {
-  // Characters
+  // Arcane
   Arcane,
+
+  // Halftone
   Jinx,
   Vex,
   Nyx,
   Snap,
-
-  // Sword
   Kiri,
   Wraith,
 
@@ -96,32 +96,32 @@ import {
 } from "anistix";
 ```
 
-### ✦ CHARACTERS
+### ✦ ARCANE
 
 ```tsx
-import { Arcane, Jinx, Vex, Nyx, Snap } from "anistix";
+import { Arcane } from "anistix";
 
 export default function StickerPack() {
   return (
     <div>
       <Arcane size={120} />
-      <Jinx size={120} />
-      <Vex size={120} />
-      <Nyx size={120} />
-      <Snap size={120} />
     </div>
   );
 }
 ```
 
-### ✦ SWORD
+### ✦ HALFTONE
 
 ```tsx
-import { Kiri, Wraith } from "anistix";
+import { Jinx, Vex, Nyx, Snap, Kiri, Wraith } from "anistix";
 
 export default function StickerPack() {
   return (
     <div>
+      <Jinx size={120} />
+      <Vex size={120} />
+      <Nyx size={120} />
+      <Snap size={120} />
       <Kiri size={120} />
       <Wraith size={120} />
     </div>

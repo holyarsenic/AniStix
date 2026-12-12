@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import {
   Arcane,
   BestLife,
@@ -16,9 +16,11 @@ import {
   Nah,
   NahLarp,
   Nyx,
+  RooftopEcho,
   Snap,
   StrawHat,
   Vex,
+  VioletGaze,
   Wraith,
   type StickerProps,
 } from "anistix";
@@ -26,7 +28,7 @@ import { CopyButton } from "./CopyButton";
 
 type StageBackground = "paper" | "studio" | "grid";
 
-type StickerPack = "git-bot" | "characters" | "sword" | "logos" | "punchlines";
+type StickerPack = "arcane" | "halftone" | "logos" | "punchlines" | "git-bot";
 
 interface StickerItem {
   id: string;
@@ -34,35 +36,36 @@ interface StickerItem {
   componentName: string;
   category: string;
   pack: StickerPack;
-  isSvg?: boolean;
   component: ComponentType<StickerProps>;
 }
 
 const STICKERS: StickerItem[] = [
-  { id: "arcane", name: "Arcane", componentName: "Arcane", category: "character", pack: "characters", isSvg: false, component: Arcane },
-  { id: "jinx", name: "Jinx", componentName: "Jinx", category: "character", pack: "characters", isSvg: false, component: Jinx },
-  { id: "vex", name: "Vex", componentName: "Vex", category: "character", pack: "characters", isSvg: false, component: Vex },
-  { id: "nyx", name: "Nyx", componentName: "Nyx", category: "character", pack: "characters", isSvg: false, component: Nyx },
-  { id: "snap", name: "Snap", componentName: "Snap", category: "reaction", pack: "characters", isSvg: false, component: Snap },
-  { id: "kiri", name: "Kiri", componentName: "Kiri", category: "sword", pack: "sword", isSvg: false, component: Kiri },
-  { id: "wraith", name: "Wraith", componentName: "Wraith", category: "sword", pack: "sword", isSvg: false, component: Wraith },
-  { id: "nah", name: "Nah", componentName: "Nah", category: "punchline", pack: "punchlines", isSvg: false, component: Nah },
-  { id: "live-or-die", name: "Live or Die", componentName: "LiveOrDie", category: "punchline", pack: "punchlines", isSvg: true, component: LiveOrDie },
-  { id: "helping-the-weak", name: "Helping the Weak", componentName: "HelpingTheWeak", category: "punchline", pack: "punchlines", isSvg: true, component: HelpingTheWeak },
-  { id: "best-life", name: "Best Life", componentName: "BestLife", category: "punchline", pack: "punchlines", isSvg: true, component: BestLife },
-  { id: "nah-larp", name: "Nah, I'd LARP", componentName: "NahLarp", category: "punchline", pack: "punchlines", isSvg: true, component: NahLarp },
-  { id: "huh", name: "HUH?", componentName: "Huh", category: "punchline", pack: "punchlines", isSvg: true, component: Huh },
-  { id: "my-enemies-are-many", name: "Napoleon Quote", componentName: "MyEnemiesAreMany", category: "punchline", pack: "punchlines", isSvg: true, component: MyEnemiesAreMany },
-  { id: "straw-hat", name: "Straw Hat", componentName: "StrawHat", category: "logo", pack: "logos", isSvg: false, component: StrawHat },
-  { id: "gitbot-wave", name: "Git Bot Wave", componentName: "GitBotWave", category: "welcome", pack: "git-bot", isSvg: true, component: GitBotWave },
-  { id: "gitbot-error", name: "Git Bot Error", componentName: "GitBotError", category: "error", pack: "git-bot", isSvg: true, component: GitBotError },
-  { id: "gitbot-love", name: "Git Bot Love", componentName: "GitBotLove", category: "reaction", pack: "git-bot", isSvg: true, component: GitBotLove },
+  { id: "arcane", name: "Arcane", componentName: "Arcane", category: "character", pack: "arcane", component: Arcane },
+  { id: "rooftop-echo", name: "Rooftop Echo", componentName: "RooftopEcho", category: "character", pack: "arcane", component: RooftopEcho },
+  { id: "violet-gaze", name: "Violet Gaze", componentName: "VioletGaze", category: "character", pack: "arcane", component: VioletGaze },
+  { id: "jinx", name: "Jinx", componentName: "Jinx", category: "character", pack: "halftone", component: Jinx },
+  { id: "vex", name: "Vex", componentName: "Vex", category: "halftone", pack: "halftone", component: Vex },
+  { id: "nyx", name: "Nyx", componentName: "Nyx", category: "halftone", pack: "halftone", component: Nyx },
+  { id: "snap", name: "Snap", componentName: "Snap", category: "reaction", pack: "halftone", component: Snap },
+  { id: "kiri", name: "Kiri", componentName: "Kiri", category: "halftone", pack: "halftone", component: Kiri },
+  { id: "wraith", name: "Wraith", componentName: "Wraith", category: "halftone", pack: "halftone", component: Wraith },
+  { id: "nah", name: "Nah", componentName: "Nah", category: "punchline", pack: "punchlines", component: Nah },
+  { id: "live-or-die", name: "Live or Die", componentName: "LiveOrDie", category: "punchline", pack: "punchlines", component: LiveOrDie },
+  { id: "helping-the-weak", name: "Helping the Weak", componentName: "HelpingTheWeak", category: "punchline", pack: "punchlines", component: HelpingTheWeak },
+  { id: "best-life", name: "Best Life", componentName: "BestLife", category: "punchline", pack: "punchlines", component: BestLife },
+  { id: "nah-larp", name: "Nah, I'd LARP", componentName: "NahLarp", category: "punchline", pack: "punchlines", component: NahLarp },
+  { id: "huh", name: "HUH?", componentName: "Huh", category: "punchline", pack: "punchlines", component: Huh },
+  { id: "my-enemies-are-many", name: "Napoleon Quote", componentName: "MyEnemiesAreMany", category: "punchline", pack: "punchlines", component: MyEnemiesAreMany },
+  { id: "straw-hat", name: "Straw Hat", componentName: "StrawHat", category: "logo", pack: "logos", component: StrawHat },
+  { id: "gitbot-wave", name: "Git Bot Wave", componentName: "GitBotWave", category: "welcome", pack: "git-bot", component: GitBotWave },
+  { id: "gitbot-error", name: "Git Bot Error", componentName: "GitBotError", category: "error", pack: "git-bot", component: GitBotError },
+  { id: "gitbot-love", name: "Git Bot Love", componentName: "GitBotLove", category: "reaction", pack: "git-bot", component: GitBotLove },
 ];
 
 const PACKS: Array<{ id: "all" | StickerPack; label: string }> = [
   { id: "all", label: "All" },
-  { id: "characters", label: "Characters" },
-  { id: "sword", label: "Sword" },
+  { id: "arcane", label: "Arcane" },
+  { id: "halftone", label: "Halftone" },
   { id: "logos", label: "Logos" },
   { id: "punchlines", label: "Punchlines" },
   { id: "git-bot", label: "Git Bot" },
@@ -81,7 +84,8 @@ export function StickerWorkbench() {
   const [size, setSize] = useState(148);
   const [speed, setSpeed] = useState(1);
   const [stageBg, setStageBg] = useState<StageBackground>("studio");
-  const [svgSnippet, setSvgSnippet] = useState("");
+  const [svgMarkup, setSvgMarkup] = useState("");
+  const previewRef = useRef<HTMLDivElement>(null);
 
   const filteredStickers = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -112,22 +116,20 @@ export function StickerWorkbench() {
     STICKERS.find((s) => s.id === selectedId) ?? STICKERS[0];
 
   useEffect(() => {
-    if (!activeSticker.isSvg) return;
-    let cancelled = false;
-    fetch(`/stickers/${activeSticker.id}.svg`)
-      .then((res) => (res.ok ? res.text() : ""))
-      .then((text) => {
-        if (!cancelled) setSvgSnippet(text);
-      })
-      .catch(() => {
-        if (!cancelled) setSvgSnippet("");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [activeSticker.id, activeSticker.isSvg]);
+    const svg = previewRef.current?.querySelector("svg");
+    setSvgMarkup(svg ? new XMLSerializer().serializeToString(svg) : "");
+  }, [activeSticker.id, size, speed]);
 
-  const displayedSvg = activeSticker.isSvg ? svgSnippet : "";
+  function handleDownloadSvg() {
+    if (!svgMarkup) return;
+    const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${activeSticker.id}.svg`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 
   const tsxSnippet = `import { ${activeSticker.componentName} } from "anistix";\n\n<${activeSticker.componentName} size={${size}} />`;
 
@@ -276,7 +278,10 @@ export function StickerWorkbench() {
             </div>
           </div>
 
-          <div className={`flex min-h-72 items-center justify-center p-6 ${stageGroundClass}`}>
+          <div
+            ref={previewRef}
+            className={`flex min-h-72 items-center justify-center p-6 ${stageGroundClass}`}
+          >
             {stickerElement}
           </div>
 
@@ -345,21 +350,21 @@ export function StickerWorkbench() {
                 variant="primary"
                 className="rounded-full px-5 font-bold"
               />
-              {displayedSvg && (
-                <CopyButton
-                  text={displayedSvg}
-                  label="Copy SVG"
-                  className="rounded-full px-4"
-                />
-              )}
-              {activeSticker.isSvg && (
-                <a
-                  href={`/stickers/${activeSticker.id}.svg`}
-                  download={`${activeSticker.id}.svg`}
-                  className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-full border border-as-line bg-as-surface px-4 text-xs font-medium text-as-text-strong hover:bg-as-chrome"
-                >
-                  <span>↓ Download SVG</span>
-                </a>
+              {svgMarkup && (
+                <>
+                  <CopyButton
+                    text={svgMarkup}
+                    label="Copy SVG"
+                    className="rounded-full px-4"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleDownloadSvg}
+                    className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-full border border-as-line bg-as-surface px-4 text-xs font-medium text-as-text-strong hover:bg-as-chrome cursor-pointer"
+                  >
+                    <span>↓ Download SVG</span>
+                  </button>
+                </>
               )}
             </div>
           </div>
