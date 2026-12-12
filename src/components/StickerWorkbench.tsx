@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import {
+  Akari,
   AshenVow,
   BestLife,
   Buffering,
@@ -10,6 +11,7 @@ import {
   CodeTangle,
   Dreadveil,
   Duskguard,
+  Fenrir,
   FinallyFixed,
   GitBotError,
   GitBotLove,
@@ -32,6 +34,9 @@ import {
   Nyx,
   Pitstop,
   PixelPop,
+  Rei,
+  Ryujin,
+  Saya,
   ScarletCross,
   Snap,
   StrawHat,
@@ -72,6 +77,11 @@ const STICKERS: StickerItem[] = [
   { id: "kiri", name: "Kiri", componentName: "Kiri", category: "warrior", pack: "ronin", component: Kiri },
   { id: "wraith", name: "Wraith", componentName: "Wraith", category: "warrior", pack: "ronin", component: Wraith },
   { id: "nightblade", name: "Nightblade", componentName: "Nightblade", category: "dark swordsman", pack: "ronin", component: Nightblade },
+  { id: "akari", name: "Akari", componentName: "Akari", category: "warrior", pack: "ronin", component: Akari },
+  { id: "saya", name: "Saya", componentName: "Saya", category: "warrior", pack: "ronin", component: Saya },
+  { id: "rei", name: "Rei", componentName: "Rei", category: "warrior", pack: "ronin", component: Rei },
+  { id: "ryujin", name: "Ryujin", componentName: "Ryujin", category: "dragon warrior", pack: "ronin", component: Ryujin },
+  { id: "fenrir", name: "Fenrir", componentName: "Fenrir", category: "wolf assassin", pack: "ronin", component: Fenrir },
   { id: "jinx", name: "Jinx", componentName: "Jinx", category: "halftone", pack: "halftone", component: Jinx },
   { id: "nyx", name: "Nyx", componentName: "Nyx", category: "halftone", pack: "halftone", component: Nyx },
   { id: "snap", name: "Snap", componentName: "Snap", category: "reaction", pack: "halftone", component: Snap },
