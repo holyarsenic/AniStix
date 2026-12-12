@@ -99,7 +99,7 @@ const PACKS: Array<{ id: "all" | StickerPack; label: string }> = [
   { id: "dev", label: "Dev Life" },
   { id: "halftone", label: "Halftone" },
   { id: "git-bot", label: "Git Bot" },
-  { id: "logos", label: "Logos" },
+  { id: "logos", label: "Relics" },
 ];
 
 const STAGE_BACKGROUNDS: Array<{ id: StageBackground; label: string }> = [

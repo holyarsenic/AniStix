@@ -27,17 +27,18 @@
 
 **AniStix** is an open-source anime sticker library for React and Next.js interfaces. A little internet nostalgia, a little manga energy, and a whole lot of personality.
 
-Browse expressive characters, anime punchlines, logos and developer-themed stickers. Drop them into portfolios, landing pages, dashboards or whatever you're building next.
+Browse Ronin warriors, anime punchlines, Dev Life reactions, Halftone characters, Git Bot stickers, and Relics. Drop them into portfolios, landing pages, dashboards or whatever you're building next.
 
 ## [02] // STICKER SELECT
 
 | PACK | COMPONENTS |
 | :--- | :--- |
-| ✦ Arcane | `Arcane` |
-| ✦ Halftone | `Jinx`, `PixelPop`, `Nyx`, `Snap`, `Kiri`, `Wraith` |
-| ✦ Logos | `StrawHat` |
-| ✦ Punchlines | `Nah`, `Huh`, `NahLarp`, `LiveOrDie`, `BestLife`, `HelpingTheWeak`, `MyEnemiesAreMany` |
+| ✦ Ronin | `AshenVow`, `Dreadveil`, `Duskguard`, `GraveSilk`, `HollowBell`, `IronHush`, `Kiri`, `Wraith`, `Nightblade` |
+| ✦ Punchlines | `Nah`, `LiveOrDie`, `HelpingTheWeak`, `BestLife`, `NahLarp`, `Huh`, `MyEnemiesAreMany` |
+| ✦ Dev Life | `Buffering`, `LastBug`, `FinallyFixed`, `CaughtABug`, `CodeTangle`, `NoodlePanic`, `Kickflip`, `Pitstop` |
+| ✦ Halftone | `Jinx`, `Nyx`, `Snap`, `PixelPop` |
 | ✦ Git Bot | `GitBotWave`, `GitBotError`, `GitBotLove` |
+| ✦ Relics | `StrawHat`, `CinderEdge`, `ScarletCross`, `ZombieSnarl` |
 
 ## [03] // THE WORKBENCH
 
@@ -66,78 +67,66 @@ npm install anistix
 
 ```tsx
 import {
-  // Arcane
-  Arcane,
-
-  // Halftone
-  Jinx,
-  PixelPop,
-  Nyx,
-  Snap,
+  // Ronin
+  AshenVow,
+  Dreadveil,
+  Duskguard,
+  GraveSilk,
+  HollowBell,
+  IronHush,
   Kiri,
   Wraith,
-
-  // Logos
-  StrawHat,
+  Nightblade,
 
   // Punchlines
   Nah,
-  Huh,
-  NahLarp,
   LiveOrDie,
-  BestLife,
   HelpingTheWeak,
+  BestLife,
+  NahLarp,
+  Huh,
   MyEnemiesAreMany,
+
+  // Dev Life
+  Buffering,
+  LastBug,
+  FinallyFixed,
+  CaughtABug,
+  CodeTangle,
+  NoodlePanic,
+  Kickflip,
+  Pitstop,
+
+  // Halftone
+  Jinx,
+  Nyx,
+  Snap,
+  PixelPop,
 
   // Git Bot
   GitBotWave,
   GitBotError,
   GitBotLove,
+
+  // Relics
+  StrawHat,
+  CinderEdge,
+  ScarletCross,
+  ZombieSnarl,
 } from "anistix";
 ```
 
-### ✦ ARCANE
+### ✦ RONIN
 
 ```tsx
-import { Arcane } from "anistix";
+import { AshenVow, Dreadveil, Duskguard } from "anistix";
 
 export default function StickerPack() {
   return (
     <div>
-      <Arcane size={120} />
-    </div>
-  );
-}
-```
-
-### ✦ HALFTONE
-
-```tsx
-import { Jinx, PixelPop, Nyx, Snap, Kiri, Wraith } from "anistix";
-
-export default function StickerPack() {
-  return (
-    <div>
-      <Jinx size={120} />
-      <PixelPop size={120} />
-      <Nyx size={120} />
-      <Snap size={120} />
-      <Kiri size={120} />
-      <Wraith size={120} />
-    </div>
-  );
-}
-```
-
-### ✦ LOGOS
-
-```tsx
-import { StrawHat } from "anistix";
-
-export default function StickerPack() {
-  return (
-    <div>
-      <StrawHat size={120} />
+      <AshenVow size={120} />
+      <Dreadveil size={120} />
+      <Duskguard size={120} />
     </div>
   );
 }
@@ -146,26 +135,46 @@ export default function StickerPack() {
 ### ✦ PUNCHLINES
 
 ```tsx
-import {
-  Nah,
-  Huh,
-  NahLarp,
-  LiveOrDie,
-  BestLife,
-  HelpingTheWeak,
-  MyEnemiesAreMany,
-} from "anistix";
+import { Nah, LiveOrDie, HelpingTheWeak } from "anistix";
 
 export default function StickerPack() {
   return (
     <div>
       <Nah size={120} />
-      <Huh size={120} />
-      <NahLarp size={120} />
       <LiveOrDie size={120} />
-      <BestLife size={120} />
       <HelpingTheWeak size={120} />
-      <MyEnemiesAreMany size={120} />
+    </div>
+  );
+}
+```
+
+### ✦ DEV LIFE
+
+```tsx
+import { Buffering, LastBug, FinallyFixed } from "anistix";
+
+export default function StickerPack() {
+  return (
+    <div>
+      <Buffering size={120} />
+      <LastBug size={120} />
+      <FinallyFixed size={120} />
+    </div>
+  );
+}
+```
+
+### ✦ HALFTONE
+
+```tsx
+import { Jinx, Nyx, Snap } from "anistix";
+
+export default function StickerPack() {
+  return (
+    <div>
+      <Jinx size={120} />
+      <Nyx size={120} />
+      <Snap size={120} />
     </div>
   );
 }
@@ -174,11 +183,7 @@ export default function StickerPack() {
 ### ✦ GIT BOT
 
 ```tsx
-import {
-  GitBotWave,
-  GitBotError,
-  GitBotLove,
-} from "anistix";
+import { GitBotWave, GitBotError, GitBotLove } from "anistix";
 
 export default function StickerPack() {
   return (
@@ -186,6 +191,22 @@ export default function StickerPack() {
       <GitBotWave size={120} />
       <GitBotError size={120} />
       <GitBotLove size={120} />
+    </div>
+  );
+}
+```
+
+### ✦ RELICS
+
+```tsx
+import { StrawHat, CinderEdge, ScarletCross } from "anistix";
+
+export default function StickerPack() {
+  return (
+    <div>
+      <StrawHat size={120} />
+      <CinderEdge size={120} />
+      <ScarletCross size={120} />
     </div>
   );
 }
@@ -208,19 +229,20 @@ export default function CustomSticker() {
 
 ### ✦ RAW ARTWORK IMPORTS
 
-Use the artwork directly through its source exports.
+Use a `Src` export when you need the transparent WebP as an image source. The React sticker components add the white SVG outline.
 
 ```tsx
-import {
-  arcaneSrc,
-  jinxSrc,
-  pixelPopSrc,
-  nyxSrc,
-  snapSrc,
-  kiriSrc,
-  wraithSrc,
-  strawHatSrc,
-} from "anistix";
+import { cinderEdgeSrc } from "anistix";
+
+export default function Artwork() {
+  return <img src={cinderEdgeSrc} alt="Cinder Edge" width={120} height={120} />;
+}
+```
+
+With a bundler that supports WebP imports, you can also import the asset directly.
+
+```tsx
+import nightbladeArtwork from "anistix/stickers/nightblade.webp";
 ```
 
 ## [05] // BOOT SEQUENCE
