@@ -7,4 +7,6 @@ export {
   pixelPopSrc,
   Snap,
   snapSrc,
+  ZombieSnarl,
+  zombieSnarlSrc,
 } from "./HalftoneStickers";

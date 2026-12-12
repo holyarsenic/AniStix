@@ -1,6 +1,8 @@
 export {
   AshenVow,
   ashenVowSrc,
+  CinderEdge,
+  cinderEdgeSrc,
   Dreadveil,
   dreadveilSrc,
   Duskguard,
@@ -15,6 +17,8 @@ export {
   kiriSrc,
   Nightblade,
   nightbladeSrc,
+  ScarletCross,
+  scarletCrossSrc,
   Wraith,
   wraithSrc,
 } from "./RoninStickers";
