@@ -1,14 +1,53 @@
 {
   "name": "anistix",
   "version": "0.0.1",
-  "description": "Animated Y2K anime stickers for React UI.",
+  "description": "Animated Y2K, halftone, ronin, and manga stickers for React UI.",
   "keywords": [
     "anime",
     "stickers",
+    "freak",
+    "manga",
+    "halftone",
+    "ronin",
     "y2k",
     "react",
+    "nextjs",
     "ui",
-    "svg"
+    "svg",
+    "developer",
+    "coder",
+    "memes",
+    "emotes",
+    "speech-bubble",
+    "punchlines",
+    "badges",
+    "tailwindcss"
+  ],
+  "homepage": "https://github.com/holyarsenic/AniStix#readme",
+  "bugs": {
+    "url": "https://github.com/holyarsenic/AniStix/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/holyarsenic/AniStix.git",
+    "directory": "packages/anistix"
+  },
+  "author": {
+    "name": "Rohan Kamat",
+    "email": "rohankamat7986@gmail.com",
+    "url": "https://github.com/holyarsenic"
+  },
+  "contributors": [
+    {
+      "name": "Rohan Kamat",
+      "email": "rohankamat7986@gmail.com",
+      "url": "https://github.com/holyarsenic"
+    },
+    {
+      "name": "Ayush Soni",
+      "email": "sudhirsonii9889@gmail.com",
+      "url": "https://github.com/Ayush-soni-12"
+    }
   ],
   "license": "MIT",
   "sideEffects": false,
