@@ -13,6 +13,8 @@ export {
   ironHushSrc,
   Kiri,
   kiriSrc,
+  Nightblade,
+  nightbladeSrc,
   Wraith,
   wraithSrc,
 } from "./RoninStickers";

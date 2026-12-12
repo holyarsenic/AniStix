@@ -5,16 +5,18 @@ import graveSilkArtwork from "../../assets/grave-silk.webp";
 import hollowBellArtwork from "../../assets/hollow-bell.webp";
 import ironHushArtwork from "../../assets/iron-hush.webp";
 import kiriArtwork from "../../assets/kiri.webp";
+import nightbladeArtwork from "../../assets/nightblade.webp";
 import wraithArtwork from "../../assets/wraith.webp";
 import { createRasterSticker } from "../RasterSticker";
 
 const ashenVow = createRasterSticker(ashenVowArtwork, "Ashen Vow Sticker");
 const dreadveil = createRasterSticker(dreadveilArtwork, "Dreadveil Sticker");
 const duskguard = createRasterSticker(duskguardArtwork, "Duskguard Sticker");
-const graveSilk = createRasterSticker(graveSilkArtwork, "Grave Silk");
+const graveSilk = createRasterSticker(graveSilkArtwork, "Grave Silk", { roundedOutline: true });
 const hollowBell = createRasterSticker(hollowBellArtwork, "Hollow Bell Sticker");
 const ironHush = createRasterSticker(ironHushArtwork, "Iron Hush Sticker");
 const kiri = createRasterSticker(kiriArtwork, "Kiri Sticker");
+const nightblade = createRasterSticker(nightbladeArtwork, "Nightblade Sticker");
 const wraith = createRasterSticker(wraithArtwork, "Wraith Sticker");
 
 export const ashenVowSrc = ashenVow.src;
@@ -37,6 +39,9 @@ export const IronHush = ironHush.Sticker;
 
 export const kiriSrc = kiri.src;
 export const Kiri = kiri.Sticker;
+
+export const nightbladeSrc = nightblade.src;
+export const Nightblade = nightblade.Sticker;
 
 export const wraithSrc = wraith.src;
 export const Wraith = wraith.Sticker;
