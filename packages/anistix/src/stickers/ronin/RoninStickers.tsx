@@ -1,3 +1,4 @@
+import akariArtwork from "../../assets/akari.webp";
 import ashenVowArtwork from "../../assets/ashen-vow.webp";
 import cinderEdgeArtwork from "../../assets/cinder-edge.webp";
 import dreadveilArtwork from "../../assets/dreadveil.webp";
@@ -7,10 +8,13 @@ import hollowBellArtwork from "../../assets/hollow-bell.webp";
 import ironHushArtwork from "../../assets/iron-hush.webp";
 import kiriArtwork from "../../assets/kiri.webp";
 import nightbladeArtwork from "../../assets/nightblade.webp";
+import reiArtwork from "../../assets/rei.webp";
+import sayaArtwork from "../../assets/saya.webp";
 import scarletCrossArtwork from "../../assets/scarlet-cross.webp";
 import wraithArtwork from "../../assets/wraith.webp";
 import { createRasterSticker } from "../RasterSticker";
 
+const akari = createRasterSticker(akariArtwork, "Akari Sticker");
 const ashenVow = createRasterSticker(ashenVowArtwork, "Ashen Vow Sticker");
 const cinderEdge = createRasterSticker(cinderEdgeArtwork, "Cinder Edge Sticker");
 const dreadveil = createRasterSticker(dreadveilArtwork, "Dreadveil Sticker");
@@ -20,8 +24,13 @@ const hollowBell = createRasterSticker(hollowBellArtwork, "Hollow Bell Sticker")
 const ironHush = createRasterSticker(ironHushArtwork, "Iron Hush Sticker");
 const kiri = createRasterSticker(kiriArtwork, "Kiri Sticker");
 const nightblade = createRasterSticker(nightbladeArtwork, "Nightblade Sticker");
+const rei = createRasterSticker(reiArtwork, "Rei Sticker");
+const saya = createRasterSticker(sayaArtwork, "Saya Sticker");
 const scarletCross = createRasterSticker(scarletCrossArtwork, "Scarlet Cross Sticker");
 const wraith = createRasterSticker(wraithArtwork, "Wraith Sticker");
+
+export const akariSrc = akari.src;
+export const Akari = akari.Sticker;
 
 export const ashenVowSrc = ashenVow.src;
 export const AshenVow = ashenVow.Sticker;
@@ -49,6 +58,12 @@ export const Kiri = kiri.Sticker;
 
 export const nightbladeSrc = nightblade.src;
 export const Nightblade = nightblade.Sticker;
+
+export const reiSrc = rei.src;
+export const Rei = rei.Sticker;
+
+export const sayaSrc = saya.src;
+export const Saya = saya.Sticker;
 
 export const scarletCrossSrc = scarletCross.src;
 export const ScarletCross = scarletCross.Sticker;

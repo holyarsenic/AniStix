@@ -1,4 +1,6 @@
 export {
+  Akari,
+  akariSrc,
   AshenVow,
   ashenVowSrc,
   CinderEdge,
@@ -17,6 +19,10 @@ export {
   kiriSrc,
   Nightblade,
   nightbladeSrc,
+  Rei,
+  reiSrc,
+  Saya,
+  sayaSrc,
   ScarletCross,
   scarletCrossSrc,
   Wraith,
