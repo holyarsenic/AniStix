@@ -1,6 +1,6 @@
 {
   "name": "anistix",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Animated Y2K, halftone, ronin, and manga stickers for React UI.",
   "keywords": [
     "anime",
@@ -50,6 +50,7 @@
     }
   ],
   "license": "MIT",
+  "type": "module",
   "sideEffects": false,
   "exports": {
     "./stickers/*.webp": "./src/assets/*.webp",
@@ -61,13 +62,13 @@
   },
   "publishConfig": {
     "main": "./dist/index.js",
-    "module": "./dist/index.mjs",
+    "module": "./dist/index.js",
     "types": "./dist/index.d.ts",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
-        "import": "./dist/index.mjs",
-        "require": "./dist/index.js"
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
       }
     }
   },
@@ -76,8 +77,8 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
-    "dev": "tsup src/index.ts --format cjs,esm --dts --watch"
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "dev": "tsup src/index.ts --format esm --dts --watch"
   },
   "peerDependencies": {
     "react": ">=18",
