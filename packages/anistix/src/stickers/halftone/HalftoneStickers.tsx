@@ -8,7 +8,6 @@ import nyxArtwork from "../../assets/nyx.webp";
 import pixelPopArtwork from "../../assets/pixel-pop.webp";
 import pyreArtwork from "../../assets/pyre.webp";
 import rivenArtwork from "../../assets/riven.webp";
-import sableArtwork from "../../assets/sable.webp";
 import snapArtwork from "../../assets/snap.webp";
 import valkyrArtwork from "../../assets/valkyr.webp";
 import vesperArtwork from "../../assets/vesper.webp";
@@ -25,7 +24,6 @@ const nyx = createRasterSticker(nyxArtwork, "Nyx Sticker");
 const pixelPop = createRasterSticker(pixelPopArtwork, "Pixel Pop Sticker");
 const pyre = createRasterSticker(pyreArtwork, "Pyre Sticker");
 const riven = createRasterSticker(rivenArtwork, "Riven Sticker");
-const sable = createRasterSticker(sableArtwork, "Sable Sticker");
 const snap = createRasterSticker(snapArtwork, "Snap Sticker");
 const valkyr = createRasterSticker(valkyrArtwork, "Valkyr Sticker");
 const vesper = createRasterSticker(vesperArtwork, "Vesper Sticker");
@@ -60,9 +58,6 @@ export const Pyre = pyre.Sticker;
 
 export const rivenSrc = riven.src;
 export const Riven = riven.Sticker;
-
-export const sableSrc = sable.src;
-export const Sable = sable.Sticker;
 
 export const snapSrc = snap.src;
 export const Snap = snap.Sticker;

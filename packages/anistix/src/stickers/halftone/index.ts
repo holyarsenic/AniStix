@@ -19,8 +19,6 @@ export {
   pyreSrc,
   Riven,
   rivenSrc,
-  Sable,
-  sableSrc,
   Snap,
   snapSrc,
   Valkyr,

@@ -44,6 +44,18 @@ import {
   Riven,
   Ryujin,
   Sable,
+  SableHood,
+  SableEcho,
+  SableDusk,
+  SableChrome,
+  SableAsh,
+  SableMint,
+  SableIndigo,
+  SableRuby,
+  SableJade,
+  SableAmber,
+  SableFrost,
+  SableRose,
   Saya,
   ScarletCross,
   Snap,
@@ -58,7 +70,7 @@ import { CopyButton } from "./CopyButton";
 
 type StageBackground = "paper" | "studio" | "grid";
 
-type StickerPack = "dev" | "ronin" | "halftone" | "logos" | "punchlines" | "git-bot";
+type StickerPack = "dev" | "ronin" | "halftone" | "logos" | "punchlines" | "git-bot" | "soft-fashion";
 
 interface StickerItem {
   id: string;
@@ -101,7 +113,19 @@ const STICKERS: StickerItem[] = [
   { id: "lyra", name: "Lyra", componentName: "Lyra", category: "halftone", pack: "halftone", component: Lyra },
   { id: "freya", name: "Freya", componentName: "Freya", category: "halftone", pack: "halftone", component: Freya },
   { id: "vesper", name: "Vesper", componentName: "Vesper", category: "halftone", pack: "halftone", component: Vesper },
-  { id: "sable", name: "Sable", componentName: "Sable", category: "streetwear", pack: "halftone", component: Sable },
+  { id: "sable", name: "Sable", componentName: "Sable", category: "streetwear", pack: "soft-fashion", component: Sable },
+  { id: "sable-hood-y2k", name: "Sable Hood", componentName: "SableHood", category: "streetwear", pack: "soft-fashion", component: SableHood },
+  { id: "sable-echo-y2k", name: "Sable Echo", componentName: "SableEcho", category: "streetwear", pack: "soft-fashion", component: SableEcho },
+  { id: "sable-dusk-y2k", name: "Sable Dusk", componentName: "SableDusk", category: "streetwear", pack: "soft-fashion", component: SableDusk },
+  { id: "sable-chrome-y2k", name: "Sable Chrome", componentName: "SableChrome", category: "streetwear", pack: "soft-fashion", component: SableChrome },
+  { id: "sable-ash", name: "Sable Ash", componentName: "SableAsh", category: "streetwear", pack: "soft-fashion", component: SableAsh },
+  { id: "sable-mint", name: "Sable Mint", componentName: "SableMint", category: "streetwear", pack: "soft-fashion", component: SableMint },
+  { id: "sable-indigo", name: "Sable Indigo", componentName: "SableIndigo", category: "streetwear", pack: "soft-fashion", component: SableIndigo },
+  { id: "sable-ruby", name: "Sable Ruby", componentName: "SableRuby", category: "streetwear", pack: "soft-fashion", component: SableRuby },
+  { id: "sable-jade", name: "Sable Jade", componentName: "SableJade", category: "streetwear", pack: "soft-fashion", component: SableJade },
+  { id: "sable-amber", name: "Sable Amber", componentName: "SableAmber", category: "streetwear", pack: "soft-fashion", component: SableAmber },
+  { id: "sable-frost", name: "Sable Frost", componentName: "SableFrost", category: "streetwear", pack: "soft-fashion", component: SableFrost },
+  { id: "sable-rose", name: "Sable Rose", componentName: "SableRose", category: "streetwear", pack: "soft-fashion", component: SableRose },
   { id: "astra", name: "Astra", componentName: "Astra", category: "cosmic", pack: "halftone", component: Astra },
   { id: "valkyr", name: "Valkyr", componentName: "Valkyr", category: "sorceress", pack: "halftone", component: Valkyr },
   { id: "pyre", name: "Pyre", componentName: "Pyre", category: "skull", pack: "halftone", component: Pyre },
@@ -124,12 +148,13 @@ const STICKERS: StickerItem[] = [
 
 const PACKS: Array<{ id: "all" | StickerPack; label: string }> = [
   { id: "all", label: "All" },
-  { id: "ronin", label: "Ronin" },
-  { id: "punchlines", label: "Punchlines" },
-  { id: "dev", label: "Dev Life" },
-  { id: "halftone", label: "Halftone" },
+  { id: "ronin", label: "Ronin Warriors" },
+  { id: "punchlines", label: "Quotes & Memes" },
+  { id: "dev", label: "Dev & Coding" },
+  { id: "halftone", label: "Halftone Pop" },
+  { id: "soft-fashion", label: "Streetwear" },
   { id: "git-bot", label: "Git Bot" },
-  { id: "logos", label: "Relics" },
+  { id: "logos", label: "Badges & Props" },
 ];
 
 const STAGE_BACKGROUNDS: Array<{ id: StageBackground; label: string }> = [

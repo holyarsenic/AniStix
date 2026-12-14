@@ -1,6 +1,8 @@
 
 <div align="center">
 
+<img src="./src/app/icon.svg" alt="AniStix logo" width="84" height="84" />
+
 ```text
      _    _   _ ___ ____ _____ _____  __
     / \  | \ | |_ _/ ___|_   _|_ _\ \/ /
@@ -8,7 +10,7 @@
   / ___ \| |\  || | ___) || |  | |/  \
  /_/   \_\_| \_|___|____/ |_| |___/_/\_\
 
-     ✦ ANIME STICKERS // Y2K WEB ✦
+     ✦ ANIME STICKERS FOR REACT UI ✦
 ```
 
 **Anime stickers for a web with personality.**
@@ -27,18 +29,19 @@
 
 **AniStix** is an open-source anime sticker library for React and Next.js interfaces. A little internet nostalgia, a little manga energy, and a whole lot of personality.
 
-Browse Ronin warriors, anime punchlines, Dev Life reactions, Halftone characters, Git Bot stickers, and Relics. Drop them into portfolios, landing pages, dashboards or whatever you're building next.
+Browse Ronin Warriors, Quotes & Memes, Dev & Coding reactions, Halftone Pop characters, Streetwear, Git Bot stickers, and Badges & Props. Drop them into portfolios, landing pages, dashboards or whatever you're building next.
 
 ## [02] // STICKER SELECT
 
 | PACK | COMPONENTS |
 | :--- | :--- |
-| ✦ Ronin | `AshenVow`, `Dreadveil`, `Duskguard`, `GraveSilk`, `HollowBell`, `IronHush`, `Kiri`, `Wraith`, `Nightblade` |
-| ✦ Punchlines | `Nah`, `LiveOrDie`, `HelpingTheWeak`, `BestLife`, `NahLarp`, `Huh`, `MyEnemiesAreMany` |
-| ✦ Dev Life | `Buffering`, `LastBug`, `FinallyFixed`, `CaughtABug`, `CodeTangle`, `NoodlePanic`, `Kickflip`, `Pitstop` |
-| ✦ Halftone | `Jinx`, `Nyx`, `Snap`, `PixelPop` |
+| ✦ Ronin Warriors | `AshenVow`, `Dreadveil`, `Duskguard`, `GraveSilk`, `HollowBell`, `IronHush`, `Kiri`, `Wraith`, `Nightblade`, `Akari`, `Saya`, `Rei`, `Ryujin`, `Fenrir` |
+| ✦ Quotes & Memes | `Nah`, `LiveOrDie`, `HelpingTheWeak`, `BestLife`, `NahLarp`, `Huh`, `MyEnemiesAreMany` |
+| ✦ Dev & Coding | `Buffering`, `LastBug`, `FinallyFixed`, `CaughtABug`, `CodeTangle`, `NoodlePanic`, `Kickflip`, `Pitstop` |
+| ✦ Halftone Pop | `Jinx`, `Nyx`, `Snap`, `PixelPop`, `Kael`, `Riven`, `Lyra`, `Freya`, `Vesper`, `Astra`, `Valkyr`, `Pyre`, `Kain` |
+| ✦ Streetwear | `Sable`, `SableHood`, `SableEcho`, `SableDusk`, `SableChrome`, `SableAsh`, `SableMint`, `SableIndigo`, `SableRuby`, `SableJade`, `SableAmber`, `SableFrost`, `SableRose` |
 | ✦ Git Bot | `GitBotWave`, `GitBotError`, `GitBotLove` |
-| ✦ Relics | `StrawHat`, `CinderEdge`, `ScarletCross`, `ZombieSnarl` |
+| ✦ Badges & Props | `StrawHat`, `CinderEdge`, `ScarletCross`, `ZombieSnarl` |
 
 ## [03] // THE WORKBENCH
 
