@@ -181,6 +181,22 @@ export default function StickerPack() {
 }
 ```
 
+### ✦ STREETWEAR
+
+```tsx
+import { Sable, SableHood, SableChrome } from "anistix";
+
+export default function StickerPack() {
+  return (
+    <div>
+      <Sable size={120} />
+      <SableHood size={120} />
+      <SableChrome size={120} />
+    </div>
+  );
+}
+```
+
 ### ✦ GIT BOT
 
 ```tsx
@@ -197,7 +213,7 @@ export default function StickerPack() {
 }
 ```
 
-### ✦ RELICS
+### ✦ BADGES & PROPS
 
 ```tsx
 import { StrawHat, CinderEdge, ScarletCross } from "anistix";
