@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Akari,
   AshenVow,
@@ -163,15 +164,83 @@ const STAGE_BACKGROUNDS: Array<{ id: StageBackground; label: string }> = [
   { id: "grid", label: "Grid" },
 ];
 
+async function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === "string") resolve(reader.result);
+      else reject(new Error("Failed to convert blob to data URL"));
+    };
+    reader.onerror = () => reject(reader.error ?? new Error("FileReader error"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function serializeStandaloneSvg(svg: SVGSVGElement): Promise<string> {
+  const clone = svg.cloneNode(true) as SVGSVGElement;
+  if (!clone.getAttribute("xmlns")) {
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  }
+
+  const images = Array.from(clone.querySelectorAll("image"));
+  if (images.length > 0) {
+    clone.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
+    await Promise.all(
+      images.map(async (img) => {
+        const href =
+          img.getAttribute("href") ||
+          img.getAttributeNS("http://www.w3.org/1999/xlink", "href");
+        if (!href || href.startsWith("data:")) return;
+        try {
+          const res = await fetch(href);
+          if (!res.ok) return;
+          const dataUrl = await blobToDataUrl(await res.blob());
+          img.setAttribute("href", dataUrl);
+          img.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", dataUrl);
+        } catch {
+          // Keep original href if fetch fails
+        }
+      })
+    );
+  }
+
+  return new XMLSerializer().serializeToString(clone);
+}
+
+const VALID_PACK_IDS = new Set<string>(PACKS.map((p) => p.id));
+
 export function StickerWorkbench() {
+  const searchParams = useSearchParams();
+  const packParam = searchParams.get("pack");
+  const initialPack: "all" | StickerPack =
+    packParam && VALID_PACK_IDS.has(packParam)
+      ? (packParam as "all" | StickerPack)
+      : "all";
+  const stickerParam = searchParams.get("sticker");
+  const initialSticker =
+    STICKERS.find((s) => s.id === stickerParam)?.id ??
+    STICKERS.find((s) => initialPack === "all" || s.pack === initialPack)?.id ??
+    STICKERS[0].id;
+
   const [search, setSearch] = useState("");
-  const [activePack, setActivePack] = useState<"all" | StickerPack>("all");
-  const [selectedId, setSelectedId] = useState<string>(STICKERS[0].id);
+  const [activePack, setActivePack] = useState<"all" | StickerPack>(initialPack);
+  const [selectedId, setSelectedId] = useState<string>(initialSticker);
   const [size, setSize] = useState(148);
   const [speed, setSpeed] = useState(1);
-  const [stageBg, setStageBg] = useState<StageBackground>("studio");
+  const [stageBg, setStageBg] = useState<StageBackground>("paper");
   const [svgMarkup, setSvgMarkup] = useState("");
   const previewRef = useRef<HTMLDivElement>(null);
+
+  function handleSelectPack(packId: "all" | StickerPack) {
+    setActivePack(packId);
+    const url = new URL(window.location.href);
+    if (packId === "all") {
+      url.searchParams.delete("pack");
+    } else {
+      url.searchParams.set("pack", packId);
+    }
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }
 
   const filteredStickers = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -202,19 +271,86 @@ export function StickerWorkbench() {
     STICKERS.find((s) => s.id === selectedId) ?? STICKERS[0];
 
   useEffect(() => {
+    let cancelled = false;
     const svg = previewRef.current?.querySelector("svg");
-    setSvgMarkup(svg ? new XMLSerializer().serializeToString(svg) : "");
+    if (!svg) {
+      setSvgMarkup("");
+      return;
+    }
+
+    // Inline any <image href> assets (such as .webp stickers) so exported SVGs work standalone offline.
+    void serializeStandaloneSvg(svg).then((markup) => {
+      if (!cancelled) {
+        setSvgMarkup(markup);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [activeSticker.id, size, speed]);
 
-  function handleDownloadSvg() {
-    if (!svgMarkup) return;
-    const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+  async function handleDownloadSvg() {
+    let markup = svgMarkup;
+    if (!markup) {
+      const svg = previewRef.current?.querySelector("svg");
+      if (!svg) return;
+      markup = await serializeStandaloneSvg(svg);
+    }
+    const xmlDocument = `<?xml version="1.0" encoding="UTF-8"?>\n${markup}`;
+    const blob = new Blob([xmlDocument], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
     link.download = `${activeSticker.id}.svg`;
     link.click();
     URL.revokeObjectURL(url);
+  }
+
+  async function handleDownloadWebp() {
+    let markup = svgMarkup;
+    if (!markup) {
+      const svg = previewRef.current?.querySelector("svg");
+      if (!svg) return;
+      markup = await serializeStandaloneSvg(svg);
+    }
+
+    const exportSize = Math.max(512, size * 4);
+    const svgBlob = new Blob([markup], { type: "image/svg+xml;charset=utf-8" });
+    const svgUrl = URL.createObjectURL(svgBlob);
+
+    try {
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("Failed to rasterize SVG"));
+        img.src = svgUrl;
+      });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = exportSize;
+      canvas.height = exportSize;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, exportSize, exportSize);
+      ctx.drawImage(img, 0, 0, exportSize, exportSize);
+
+      const webpBlob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob((blob) => resolve(blob), "image/webp", 0.95)
+      );
+      if (!webpBlob) return;
+
+      const ext = webpBlob.type === "image/webp" ? "webp" : "png";
+      const downloadUrl = URL.createObjectURL(webpBlob);
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = `${activeSticker.id}.${ext}`;
+      link.click();
+      URL.revokeObjectURL(downloadUrl);
+    } finally {
+      URL.revokeObjectURL(svgUrl);
+    }
   }
 
   const tsxSnippet = `import { ${activeSticker.componentName} } from "anistix";\n\n<${activeSticker.componentName} size={${size}} />`;
@@ -243,13 +379,18 @@ export function StickerWorkbench() {
         key={sticker.id}
         type="button"
         onClick={() => setSelectedId(sticker.id)}
-        className={`group flex flex-col rounded-xl p-3 text-left cursor-pointer ${
+        className={`group relative flex flex-col rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
           isSelected
-            ? "bg-as-raised ring-2 ring-as-accent"
-            : "bg-as-surface hover:bg-as-well"
+            ? "border-as-accent bg-as-raised ring-2 ring-as-accent shadow-(--as-shadow-ground)"
+            : "border-as-line bg-as-surface hover:border-as-accent/45 hover:bg-as-well/70"
         }`}
       >
-        <div className="relative flex h-40 w-full items-center justify-center rounded-lg bg-as-well p-4">
+        {isSelected && (
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-as-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-as-accent-text">
+            Selected
+          </span>
+        )}
+        <div className="relative flex h-42 w-full items-center justify-center rounded-xl border border-as-line-faint bg-as-well p-5">
           <Comp size={112} aria-hidden />
         </div>
         <div className="mt-3 min-w-0">
@@ -281,11 +422,11 @@ export function StickerWorkbench() {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActivePack(pack.id)}
-                className={`inline-flex h-8 items-center rounded-full px-4 text-xs font-semibold cursor-pointer ${
+                onClick={() => handleSelectPack(pack.id)}
+                className={`inline-flex h-8.5 items-center rounded-full border px-4 text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-as-accent text-as-accent-text"
-                    : "bg-as-surface text-as-text-strong hover:bg-as-chrome"
+                    ? "border-transparent bg-as-accent text-as-accent-text shadow-xs"
+                    : "border-as-line bg-as-surface text-as-text-strong hover:border-as-accent/40 hover:bg-as-chrome"
                 }`}
               >
                 {pack.label}
@@ -314,48 +455,69 @@ export function StickerWorkbench() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search stickers..."
             aria-label="Search stickers"
-            className="h-9.5 w-full rounded-full border border-as-line-faint bg-as-surface pl-10 pr-4 text-sm text-as-text-strong placeholder:text-as-text-faint focus:outline-2 focus:outline-offset-1 focus:outline-as-accent"
+            className="h-9.5 w-full rounded-full border border-as-line bg-as-surface pl-10 pr-4 text-sm text-as-text-strong placeholder:text-as-text-faint focus:outline-2 focus:outline-offset-1 focus:outline-as-accent"
           />
         </div>
       </div>
 
       {/* Pack Sections + Preview Card */}
-      <div className="mt-2 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
-        <div className="space-y-8">
-          {packSections.map((section) => (
-            <div key={section.id}>
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-extrabold tracking-tight text-as-text-strong sm:text-2xl">
-                  {section.label}
-                </h2>
-                <span className="font-mono text-xs text-as-text-faint">
-                  {section.items.length}{" "}
-                  {section.items.length === 1 ? "sticker" : "stickers"}
-                </span>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-2">
-                {section.items.map(renderCard)}
-              </div>
+      <div className="mt-2 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="space-y-8 lg:col-span-7">
+          {packSections.length === 0 ? (
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-as-line bg-as-surface px-6 py-16 text-center">
+              <p className="text-base font-semibold text-as-text-strong">
+                No stickers match &ldquo;{search}&rdquo;
+              </p>
+              <p className="mt-1 text-sm text-as-text-faint">
+                Try another keyword or clear your active pack filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch("");
+                  handleSelectPack("all");
+                }}
+                className="mt-4 inline-flex h-9 items-center rounded-full bg-as-accent px-5 text-xs font-semibold text-as-accent-text cursor-pointer"
+              >
+                Reset filters
+              </button>
             </div>
-          ))}
+          ) : (
+            packSections.map((section) => (
+              <div key={section.id}>
+                <div className="flex items-center justify-between">
+                  <h2 className="text-xl font-extrabold tracking-tight text-as-text-strong sm:text-2xl">
+                    {section.label}
+                  </h2>
+                  <span className="font-mono text-xs text-as-text-faint">
+                    {section.items.length}{" "}
+                    {section.items.length === 1 ? "sticker" : "stickers"}
+                  </span>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+                  {section.items.map(renderCard)}
+                </div>
+              </div>
+            ))
+          )}
         </div>
 
-        {/* Right: Sticker Preview */}
-        <div className="sticky top-20 rounded-2xl border border-as-line-faint bg-as-surface overflow-hidden shadow-lg">
+        {/* Right: Sticker Inspector */}
+        <div className="sticky top-20 overflow-hidden rounded-2xl border border-as-line bg-as-surface shadow-(--as-shadow-ground) lg:col-span-5">
           <div className="flex items-center justify-between gap-3 border-b border-as-line-faint bg-as-chrome px-4 py-3">
             <span className="whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider text-as-text-strong">
-              Sticker Preview
+              Inspector
             </span>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 rounded-full border border-as-line-faint bg-as-surface p-0.5">
               {STAGE_BACKGROUNDS.map((bg) => (
                 <button
                   key={bg.id}
                   type="button"
                   onClick={() => setStageBg(bg.id)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-medium cursor-pointer ${
+                  className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     stageBg === bg.id
                       ? "bg-as-accent text-as-accent-text"
-                      : "text-as-text hover:bg-as-surface"
+                      : "text-as-text hover:text-as-text-strong"
                   }`}
                 >
                   {bg.label}
@@ -423,7 +585,7 @@ export function StickerWorkbench() {
               </label>
             </div>
 
-            <div className="overflow-hidden rounded-xl bg-as-well">
+            <div className="overflow-hidden rounded-xl border border-as-line-faint bg-as-well">
               <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-5 text-as-text-strong">
                 <code>{tsxSnippet}</code>
               </pre>
@@ -449,6 +611,13 @@ export function StickerWorkbench() {
                     className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-full border border-as-line bg-as-surface px-4 text-xs font-medium text-as-text-strong hover:bg-as-chrome cursor-pointer"
                   >
                     <span>↓ Download SVG</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadWebp}
+                    className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-full border border-as-line bg-as-surface px-4 text-xs font-medium text-as-text-strong hover:bg-as-chrome cursor-pointer"
+                  >
+                    <span>↓ Download WebP</span>
                   </button>
                 </>
               )}
