@@ -184,7 +184,7 @@ export function FloatingStickerRibbon() {
                       </span>
                     )}
                     <div
-                      className={`as-animate-float rounded-[24px] border p-2.5 backdrop-blur-md transition-all duration-200 group-hover:-translate-y-2.5 group-hover:scale-108 group-hover:rotate-0 ${
+                      className={`as-animate-float rounded-3xl border p-2.5 backdrop-blur-md transition-all duration-200 group-hover:-translate-y-2.5 group-hover:scale-108 group-hover:rotate-0 ${
                         item.featured
                           ? "border-as-accent-2/70 bg-white/75 shadow-[0_12px_32px_rgba(56,189,248,0.28)] dark:bg-[#0f2142]/75"
                           : "border-white/55 bg-white/55 shadow-(--as-shadow-sticker) dark:border-sky-200/20 dark:bg-[#0c1a36]/60"
