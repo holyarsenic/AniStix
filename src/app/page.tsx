@@ -1,15 +1,12 @@
 import Image from "next/image";
 import {
-  AshenVow,
+  Buffering,
   CinderEdge,
   GitBotLove,
   GitBotWave,
-  Jinx,
   Nah,
-  Nightblade,
+  NahLarp,
   NoodlePanic,
-  Sable,
-  ScarletCross,
   StrawHat,
   ZombieSnarl,
 } from "anistix";
@@ -20,56 +17,42 @@ import { StickerWorkbench } from "@/components/StickerWorkbench";
 export default function Home() {
   return (
     <div className="relative min-h-screen flex flex-col bg-as-canvas as-halftone">
-      {/* Fixed diagonal strip colored from hero-anistix.webp (crimson, ink black, cobalt blue) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
-        <div className="absolute left-1/2 top-1/2 h-44 w-[220vmax] -translate-x-1/2 -translate-y-1/2 rotate-[calc(-1*atan2(100vh,100vw))] bg-gradient-to-r from-[#dc2626] via-[#09090b] to-[#2563eb]" />
+        <div className="absolute left-1/2 top-1/2 h-44 w-[220vmax] -translate-x-1/2 -translate-y-1/2 -rotate-[atan2(100vh,100vw)] border-t-4 border-t-[#dc2626] border-b-4 border-b-[#2563eb] bg-[#09090b] in-[.dark]:bg-[#141418]" />
       </div>
 
       <Navbar />
 
       <main className="relative z-10 flex-1">
-        {/* Monochrome Stage + hero-anistix.webp Centerpiece */}
         <section className="relative overflow-hidden border-b border-as-line">
           <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pt-24 pb-14 text-center sm:px-6 sm:pt-28 sm:pb-16">
-            {/* Decorative floating stickers around hero stage */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none hidden md:block"
-            >
-              <div className="as-float absolute left-4 top-24 -rotate-12 opacity-95 lg:left-6">
-                <ZombieSnarl size={92} />
-              </div>
-              <div className="absolute left-8 bottom-12 rotate-12 opacity-95 lg:left-12">
-                <CinderEdge size={88} />
-              </div>
-              <div className="absolute right-6 top-24 rotate-12 opacity-95 lg:right-8">
-                <Nightblade size={92} />
-              </div>
-              <div className="as-float absolute right-8 bottom-12 -rotate-6 opacity-95 lg:right-12">
-                <ScarletCross size={86} />
-              </div>
-            </div>
-
-            <div className="as-animate-in relative w-full max-w-2xl">
-              <svg
-                viewBox="0 0 1209 560"
+            <div className="as-animate-in relative w-full max-w-4xl">
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 size-full overflow-visible fill-as-text-strong stroke-as-text-strong [.dark_&]:hidden"
+                className="pointer-events-none absolute -left-2 -top-6 z-10 -rotate-12 scale-75 sm:left-4 sm:-top-6 sm:scale-90 md:scale-100"
               >
-                <use
-                  href="/hero-anistix-outline.svg#outline"
-                  strokeWidth="6"
-                  strokeLinejoin="round"
-                />
-              </svg>
+                <NahLarp size={104} />
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-2 -top-4 z-10 rotate-12 scale-75 sm:right-6 sm:-top-5 sm:scale-90 md:scale-100"
+              >
+                <Buffering size={100} />
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2 -bottom-5 z-10 -rotate-6 scale-75 sm:right-10 sm:-bottom-6 sm:scale-90 md:scale-100"
+              >
+                <NoodlePanic size={100} />
+              </div>
               <Image
-                src="/hero-anistix.webp"
+                src="/hero-anistix-sticker.webp"
                 alt="AniStix — Anime stickers for React UI"
-                width={1209}
-                height={560}
+                width={1829}
+                height={860}
                 preload
                 unoptimized
                 className="relative h-auto w-full object-contain"
@@ -93,38 +76,12 @@ export default function Home() {
                 className="h-10 rounded-lg px-4 font-mono transition-transform duration-150 hover:-translate-y-0.5"
               />
             </div>
-
-            <div className="as-animate-in mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-              <div className="-rotate-6 rounded-2xl border border-as-line bg-as-surface p-2.5 shadow-sm transition-transform duration-200 hover:rotate-0 hover:-translate-y-1.5">
-                <ZombieSnarl size={64} aria-hidden />
-              </div>
-              <div className="rotate-3 rounded-2xl border border-as-line bg-as-surface p-2.5 shadow-sm transition-transform duration-200 hover:rotate-0 hover:-translate-y-1.5">
-                <CinderEdge size={68} aria-hidden />
-              </div>
-              <div className="-rotate-3 rounded-2xl border border-as-line bg-as-surface p-2.5 shadow-sm transition-transform duration-200 hover:rotate-0 hover:-translate-y-1.5">
-                <Jinx size={66} aria-hidden />
-              </div>
-              <div className="rotate-2 rounded-2xl border border-as-line bg-as-surface p-2.5 shadow-sm transition-transform duration-200 hover:rotate-0 hover:-translate-y-1.5">
-                <AshenVow size={70} aria-hidden />
-              </div>
-              <div className="-rotate-2 rounded-2xl border border-as-line bg-as-surface p-2.5 shadow-sm transition-transform duration-200 hover:rotate-0 hover:-translate-y-1.5">
-                <GitBotWave size={66} aria-hidden />
-              </div>
-              <div className="rotate-6 rounded-2xl border border-as-line bg-as-surface p-2.5 shadow-sm transition-transform duration-200 hover:rotate-0 hover:-translate-y-1.5">
-                <NoodlePanic size={66} aria-hidden />
-              </div>
-              <div className="-rotate-3 rounded-2xl border border-as-line bg-as-surface p-2.5 shadow-sm transition-transform duration-200 hover:rotate-0 hover:-translate-y-1.5">
-                <Sable size={66} aria-hidden />
-              </div>
-            </div>
           </div>
         </section>
 
-        {/* Sticker Collection */}
         <StickerWorkbench />
       </main>
 
-      {/* Footer matching hero palette & floating navbar, stuck to bottom */}
       <footer className="relative z-10 mt-auto px-4 pb-4 pt-8 sm:px-6">
         <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-as-line bg-as-surface/95 shadow-sm backdrop-blur-md">
           <div className="h-1 w-full bg-gradient-to-r from-[#dc2626] via-[#09090b] to-[#2563eb]" />

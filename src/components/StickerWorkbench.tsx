@@ -319,7 +319,6 @@ function renderCard(sticker: StickerItem, index: number) {
       className="mx-auto max-w-5xl px-4 py-8 sm:px-6"
       aria-label="Sticker collection and preview"
     >
-      {/* Filter Pills + Search */}
       <div className="flex flex-col gap-3 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Sticker pack filter">
           {PACKS.map((pack) => {
@@ -368,7 +367,6 @@ function renderCard(sticker: StickerItem, index: number) {
         </div>
       </div>
 
-      {/* 3-Column Collection Grid */}
       <div className="space-y-12">
         {packSections.length > 0 ? (
           packSections.map((section) => (
@@ -406,7 +404,6 @@ function renderCard(sticker: StickerItem, index: number) {
         )}
       </div>
 
-      {/* Sticker Settings Modal (opens right over current scroll position on tap) */}
       {isPreviewOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
