@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AniStix — Animated Anime Character Stickers for Developers",
+  title: "AniStix — Anime Stickers for React",
   description:
-    "Open-source, tree-shakeable animated anime character stickers for React and the web. Preview, customize, copy TSX, or download sanitized SVGs.",
+    "Open-source anime sticker library for React and Next.js. Browse, preview, copy TSX, or download SVGs.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
