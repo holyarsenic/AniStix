@@ -28,7 +28,10 @@ export function HeroStage() {
       aria-label="Interactive AniStix JSX and sticker preview stage"
     >
       {/* Stageshow Corner-Bleed Hero Window (sits in upper-left, satellite covers only lower-right filler) */}
-      <div className="rounded-xl border border-as-line bg-as-surface shadow-(--as-shadow-hero) sm:absolute sm:left-6 sm:top-6 sm:right-7 sm:bottom-7 sm:rounded-tl-xl sm:rounded-tr-none sm:rounded-b-none">
+      <div
+        className="rounded-xl border border-as-line bg-as-surface sm:absolute sm:left-6 sm:top-6 sm:right-7 sm:bottom-7 sm:rounded-tl-xl sm:rounded-tr-none sm:rounded-b-none"
+        style={{ boxShadow: "varas-shadow-hero" }}
+      >
         {/* Window Chrome */}
         <div className="flex h-9.5 items-center justify-between border-b border-as-line-faint bg-as-chrome px-3.5 rounded-t-xl sm:rounded-tr-none">
           <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -69,7 +72,7 @@ export function HeroStage() {
                     onClick={() => setActiveTrigger(item.id)}
                     className={`rounded px-1.5 py-0.5 text-xs leading-none cursor-pointer ${
                       selected
-                        ? "bg-as-accent text-as-accent-text"
+                        ? "bg-as-accent text-white"
                         : "text-as-text-faint hover:text-as-text-strong"
                     }`}
                   >
@@ -93,7 +96,10 @@ export function HeroStage() {
       </div>
 
       {/* Straddling Satellite Card — placed cleanly on lower-right over quiet space */}
-      <div className="z-10 w-full rounded-xl border border-as-line bg-as-raised p-3 shadow-(--as-shadow-satellite) sm:absolute sm:bottom-4 sm:right-4 sm:w-57">
+      <div
+        className="z-10 w-full rounded-xl border border-as-line bg-as-raised p-3 sm:absolute sm:bottom-4 sm:right-4 sm:w-57"
+        style={{ boxShadow: "varas-shadow-satellite" }}
+      >
         <div className="flex items-center justify-between gap-2 pb-2">
           <span className="whitespace-nowrap font-mono text-xs uppercase tracking-wider text-as-text-faint">
             {activeTrigger === "hover"

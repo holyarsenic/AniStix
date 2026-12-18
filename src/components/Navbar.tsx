@@ -1,28 +1,19 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
-import { GardenAudioToggle } from "./GardenAudioToggle";
+import { CopyButton } from "./CopyButton";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_LINKS = [
-  { href: "/stickers", label: "Stickers", external: false },
-  { href: "/#packs", label: "Packs", external: false },
+  { href: "#workbench", label: "Stickers", external: false },
+  { href: "#architecture", label: "Architecture", external: false },
   { href: "https://www.npmjs.com/package/anistix", label: "npm ↗", external: true },
 ];
 
-/**
- * Minimalist editorial header matching the Day/Night Garden aesthetic.
- */
 export function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <header className="sticky top-0 z-40 border-b border-as-line-faint bg-as-surface/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="group flex items-center gap-2.5">
-          <div className="size-9 shrink-0 overflow-hidden rounded-xl border border-as-line bg-as-accent shadow-xs transition-transform duration-150 group-hover:-rotate-6">
+    <header className="sticky top-0 z-30 px-4 pt-3 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-2xl border border-as-line bg-as-surface/95 px-3.5 shadow-lg backdrop-blur-md">
+        <a href="#" className="group flex items-center gap-2.5">
+          <div className="size-9 shrink-0 overflow-hidden rounded-xl border border-as-line bg-as-text-strong shadow-xs transition-transform duration-150 group-hover:-rotate-6">
             <Image
               src="/icon.svg"
               alt="AniStix logo"
@@ -31,110 +22,42 @@ export function Navbar() {
               className="size-full object-cover"
             />
           </div>
-          <span className="text-base font-bold tracking-tight text-as-text-strong">
+          <span className="text-base font-extrabold tracking-tight text-as-text-strong">
             AniStix
           </span>
-        </Link>
+          <span className="hidden rounded-md bg-as-accent px-1.5 py-0.5 font-mono text-xs font-bold text-as-accent-text md:inline-block">
+            npm
+          </span>
+        </a>
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-7 text-sm font-medium text-as-text md:flex"
+          className="hidden items-center gap-1 rounded-xl border border-as-line-faint bg-as-well p-1 text-xs font-semibold text-as-text sm:flex"
         >
-          {NAV_LINKS.map((link) =>
-            link.external ? (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-as-accent"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="transition-colors hover:text-as-accent"
-              >
-                {link.label}
-              </Link>
-            )
-          )}
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noopener noreferrer" : undefined}
+              className="rounded-lg px-3 py-1.5 hover:bg-as-accent hover:text-as-accent-text"
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <GardenAudioToggle />
+          <CopyButton
+            text="pnpm add anistix"
+            label="pnpm add anistix"
+            copiedLabel="Copied install"
+            className="hidden sm:inline-flex rounded-xl border-as-line bg-as-well font-mono hover:bg-as-chrome"
+          />
+          <span className="hidden h-5 w-px bg-as-line sm:block" aria-hidden="true" />
           <ThemeToggle />
-          <Link
-            href="/stickers"
-            className="hidden h-9 items-center justify-center rounded-full bg-as-accent px-4.5 text-xs font-semibold text-as-accent-text shadow-xs transition-transform hover:scale-[1.02] hover:brightness-110 sm:inline-flex"
-          >
-            Explore Stickers
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-label="Toggle navigation menu"
-            className="inline-flex size-9 items-center justify-center rounded-xl border border-as-line bg-as-chrome/80 text-as-text-strong md:hidden cursor-pointer"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="size-4 stroke-current fill-none"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              {menuOpen ? (
-                <path d="M6 6l12 12M18 6 6 18" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              )}
-            </svg>
-          </button>
         </div>
       </div>
-
-      {menuOpen && (
-        <nav
-          aria-label="Mobile"
-          className="border-t border-as-line-faint bg-as-surface px-4 py-3 md:hidden"
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) =>
-              link.external ? (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-as-text hover:bg-as-well hover:text-as-accent"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-as-text hover:bg-as-well hover:text-as-accent"
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
-            <Link
-              href="/stickers"
-              onClick={() => setMenuOpen(false)}
-              className="mt-1 inline-flex h-9 items-center justify-center rounded-full bg-as-accent px-4 text-xs font-semibold text-as-accent-text"
-            >
-              Explore Stickers
-            </Link>
-          </div>
-        </nav>
-      )}
     </header>
   );
 }

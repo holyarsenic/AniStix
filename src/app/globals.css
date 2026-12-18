@@ -1,84 +1,55 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
-  --background: #f7faff;
+  --background: #ffffff;
   --foreground: #334155;
 
-  --as-canvas: #f7faff;
-  --as-surface: #ffffff;
-  --as-chrome: #eef4ff;
-  --as-well: #f1f6fe;
-  --as-raised: #ffffff;
-  --as-line: rgba(15, 23, 42, 0.13);
-  --as-line-faint: rgba(15, 23, 42, 0.07);
-  --as-text-strong: #0b192c;
+  --as-canvas: var(--background);
+  --as-surface: #f8fafc;
+  --as-chrome: #eff6ff;
+  --as-well: #f1f5f9;
+  --as-raised: #e0f2fe;
+  --as-line: rgba(37, 99, 235, 0.22);
+  --as-line-faint: rgba(37, 99, 235, 0.1);
+  --as-text-strong: #0f172a;
   --as-text: #334155;
   --as-text-faint: #64748b;
   --as-accent: #2563eb;
   --as-accent-soft: rgba(37, 99, 235, 0.1);
   --as-accent-text: #ffffff;
-  --as-accent-2: #0284c7;
+  --as-accent-2: #3b82f6;
   --as-bar: rgba(37, 99, 235, 0.12);
 
-  /* Living Garden Atmosphere Tokens (Day Garden) */
-  --as-grass-back: #60a5fa;
-  --as-grass-mid: #3b82f6;
-  --as-grass-front: #1d4ed8;
-  --as-butterfly: #eff6ff;
-  --as-butterfly-edge: #2563eb;
-  --as-sparkle: rgba(56, 189, 248, 0.7);
-  --as-pill-glass: rgba(15, 36, 74, 0.78);
-
-  --as-shadow-ground:
-    0 1px 2px rgba(11, 25, 44, 0.04),
-    0 10px 26px -10px rgba(37, 99, 235, 0.12);
-  --as-shadow-hero: 0 20px 44px -14px rgba(15, 36, 74, 0.14);
-  --as-shadow-satellite: 0 12px 28px -8px rgba(15, 36, 74, 0.18);
-  --as-shadow-sticker:
-    0 4px 10px rgba(15, 36, 74, 0.08),
-    0 14px 30px -8px rgba(37, 99, 235, 0.18);
+  --as-shadow-ground: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --as-shadow-hero: 0 16px 40px -12px rgba(37, 99, 235, 0.16);
+  --as-shadow-satellite: 0 10px 28px -8px rgba(15, 23, 42, 0.14);
 }
 
 :root.dark {
   color-scheme: dark;
-  --background: #060b16;
-  --foreground: #cbd5e1;
+  --background: #090d16;
+  --foreground: #94a3b8;
 
-  --as-canvas: #060b16;
-  --as-surface: #0c1629;
-  --as-chrome: #12203a;
-  --as-well: #091222;
-  --as-raised: #162746;
-  --as-line: rgba(148, 163, 184, 0.22);
-  --as-line-faint: rgba(148, 163, 184, 0.11);
+  --as-canvas: var(--background);
+  --as-surface: #111827;
+  --as-chrome: #1e293b;
+  --as-well: #172033;
+  --as-raised: #1e3a5f;
+  --as-line: rgba(96, 165, 250, 0.2);
+  --as-line-faint: rgba(96, 165, 250, 0.1);
   --as-text-strong: #f8fafc;
   --as-text: #cbd5e1;
-  --as-text-faint: #7e93b5;
+  --as-text-faint: #64748b;
   --as-accent: #3b82f6;
-  --as-accent-soft: rgba(59, 130, 246, 0.18);
+  --as-accent-soft: rgba(59, 130, 246, 0.16);
   --as-accent-text: #ffffff;
   --as-accent-2: #60a5fa;
-  --as-bar: rgba(148, 163, 184, 0.16);
+  --as-bar: rgba(96, 165, 250, 0.14);
 
-  /* Living Garden Atmosphere Tokens (Midnight Garden) */
-  --as-grass-back: #1d4ed8;
-  --as-grass-mid: #1e40af;
-  --as-grass-front: #0f2764;
-  --as-butterfly: #bae6fd;
-  --as-butterfly-edge: #38bdf8;
-  --as-sparkle: rgba(125, 211, 252, 0.92);
-  --as-pill-glass: rgba(12, 24, 48, 0.78);
-
-  --as-shadow-ground:
-    0 1px 0 rgba(148, 163, 184, 0.08),
-    0 12px 32px rgba(2, 6, 23, 0.65);
-  --as-shadow-hero: 0 24px 52px rgba(2, 6, 23, 0.75);
-  --as-shadow-satellite: 0 14px 34px rgba(2, 6, 23, 0.8);
-  --as-shadow-sticker:
-    0 4px 12px rgba(2, 6, 23, 0.55),
-    0 14px 32px -6px rgba(59, 130, 246, 0.28);
+  --as-shadow-ground: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --as-shadow-hero: 0 20px 48px rgba(0, 0, 0, 0.7);
+  --as-shadow-satellite: 0 12px 32px rgba(0, 0, 0, 0.75);
 }
 
 @theme inline {
@@ -101,7 +72,6 @@
   --color-as-bar: var(--as-bar);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-serif);
 }
 
 body {
@@ -111,27 +81,9 @@ body {
   accent-color: var(--as-accent);
 }
 
-.as-paper-canvas {
-  background-color: var(--as-canvas);
-  background-image:
-    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(239, 246, 255, 0.65) 55%, rgba(219, 234, 254, 0.45) 100%);
-}
-
-:root.dark .as-paper-canvas {
-  background-color: var(--as-canvas);
-  background-image:
-    radial-gradient(circle at 50% 20%, rgba(30, 58, 138, 0.24) 0%, rgba(11, 21, 40, 0.6) 52%, #060b16 100%);
-}
-
 .as-halftone {
   background-image: radial-gradient(var(--as-line) 1px, transparent 1px);
   background-size: 14px 14px;
-}
-
-.as-draft-grid {
-  background-color: var(--as-canvas);
-  background-image: radial-gradient(var(--as-line) 1px, transparent 1px);
-  background-size: 22px 22px;
 }
 
 .as-checkerboard {
@@ -148,440 +100,31 @@ body {
 .as-ground-paper {
   color-scheme: only light;
   background-color: #ffffff;
-  color: #0b192c;
-  --as-surface: #ffffff;
-  --as-chrome: #eef4ff;
-  --as-well: #f1f6fe;
-  --as-raised: #ffffff;
-  --as-line: rgba(15, 23, 42, 0.13);
-  --as-line-faint: rgba(15, 23, 42, 0.07);
-  --as-text-strong: #0b192c;
-  --as-text: #334155;
-  --as-text-faint: #64748b;
-  --as-bar: rgba(37, 99, 235, 0.12);
+  color: #09090b;
+  --as-surface: #f4f4f5;
+  --as-chrome: #e4e4e7;
+  --as-well: #ededf0;
+  --as-raised: #e4e4e7;
+  --as-line: rgba(9, 9, 11, 0.14);
+  --as-line-faint: rgba(9, 9, 11, 0.08);
+  --as-text-strong: #09090b;
+  --as-text: #3f3f46;
+  --as-text-faint: #71717a;
+  --as-bar: rgba(9, 9, 11, 0.1);
 }
 
 .as-ground-studio {
   color-scheme: only dark;
-  background-color: #060b16;
-  color: #f8fafc;
-  --as-surface: #0c1629;
-  --as-chrome: #12203a;
-  --as-well: #091222;
-  --as-raised: #162746;
-  --as-line: rgba(148, 163, 184, 0.22);
-  --as-line-faint: rgba(148, 163, 184, 0.11);
-  --as-text-strong: #f8fafc;
-  --as-text: #cbd5e1;
-  --as-text-faint: #7e93b5;
-  --as-bar: rgba(148, 163, 184, 0.16);
-}
-
-/* Living Garden Keyframes */
-@keyframes as-grass-sway {
-  0%,
-  100% {
-    transform: rotate(-3.2deg) skewX(-1deg);
-  }
-  50% {
-    transform: rotate(4.2deg) skewX(1.5deg);
-  }
-}
-
-@keyframes as-grass-sway-alt {
-  0%,
-  100% {
-    transform: rotate(2.6deg) skewX(1deg);
-  }
-  50% {
-    transform: rotate(-4.5deg) skewX(-1.5deg);
-  }
-}
-
-@keyframes as-butterfly-wing {
-  0%,
-  100% {
-    transform: scaleX(1) scaleY(1);
-  }
-  50% {
-    transform: scaleX(0.28) scaleY(0.94);
-  }
-}
-
-@keyframes as-butterfly-flight-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(-6deg);
-  }
-  25% {
-    transform: translate3d(26px, -18px, 0) rotate(4deg);
-  }
-  50% {
-    transform: translate3d(52px, -6px, 0) rotate(-3deg);
-  }
-  75% {
-    transform: translate3d(22px, -24px, 0) rotate(-9deg);
-  }
-}
-
-@keyframes as-butterfly-flight-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(5deg);
-  }
-  30% {
-    transform: translate3d(-28px, -16px, 0) rotate(-5deg);
-  }
-  65% {
-    transform: translate3d(-48px, -4px, 0) rotate(4deg);
-  }
-}
-
-@keyframes as-firefly-drift {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: translate3d(0, 0, 0) scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(8px, -16px, 0) scale(1.15);
-  }
-}
-
-@keyframes as-sticker-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--float-rot, -3deg));
-  }
-  50% {
-    transform: translate3d(0, -8px, 0) rotate(calc(var(--float-rot, -3deg) + 2deg));
-  }
-}
-
-@keyframes as-sticker-pop {
-  0% {
-    transform: scale(1) rotate(0deg);
-  }
-  28% {
-    transform: scale(1.12) rotate(-5deg);
-  }
-  58% {
-    transform: scale(0.96) rotate(4deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-@keyframes as-sticker-shower {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.45) rotate(0deg);
-  }
-  12% {
-    opacity: 1;
-    transform: translate3d(calc(var(--shower-x) * 0.25), var(--shower-peak-y), 0) scale(1.06) rotate(var(--shower-rot));
-  }
-  82% {
-    opacity: 1;
-    transform: translate3d(var(--shower-x), var(--shower-end-y), 0) scale(0.92) rotate(calc(var(--shower-rot) * 1.4));
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--shower-x), calc(var(--shower-end-y) + 28px), 0) scale(0.75) rotate(calc(var(--shower-rot) * 1.6));
-  }
-}
-
-.as-sticker-shower {
-  animation: as-sticker-shower 4000ms cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
-}
-
-@keyframes as-meadow-breeze {
-  0%,
-  100% {
-    transform: skewX(-1.1deg) scaleY(1);
-  }
-  50% {
-    transform: skewX(1.3deg) scaleY(1.015);
-  }
-}
-
-@keyframes as-curtain-sway {
-  0%,
-  100% {
-    transform: skewX(0deg) scaleX(1);
-  }
-  50% {
-    transform: skewX(3.5deg) scaleX(1.04);
-  }
-}
-
-@keyframes as-steam-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(6px) scaleX(0.9);
-  }
-  40% {
-    opacity: 0.65;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-18px) scaleX(1.15);
-  }
-}
-
-@keyframes as-petal-drift {
-  0% {
-    opacity: 0;
-    transform: translate3d(-24px, -10px, 0) rotate(0deg);
-  }
-  20% {
-    opacity: 0.9;
-  }
-  80% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(110px, 26px, 0) rotate(140deg);
-  }
-}
-
-.as-curtain-sway {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: as-curtain-sway 5.6s ease-in-out infinite;
-}
-
-.as-steam-rise {
-  animation: as-steam-rise 3.4s ease-in-out infinite;
-}
-
-.as-petal-drift {
-  animation: as-petal-drift 7.5s linear infinite;
-}
-
-.as-animate-meadow {
-  transform-origin: bottom center;
-  animation: as-meadow-breeze 6.2s ease-in-out infinite;
-}
-
-.as-animate-grass {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: as-grass-sway 4.4s ease-in-out infinite;
-}
-
-.as-animate-grass-alt {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: as-grass-sway-alt 5.2s ease-in-out infinite;
-}
-
-.as-animate-butterfly-a {
-  animation: as-butterfly-flight-a 9.5s ease-in-out infinite;
-}
-
-.as-animate-butterfly-b {
-  animation: as-butterfly-flight-b 11s ease-in-out infinite;
-}
-
-.as-animate-butterfly-wing {
-  transform-box: fill-box;
-  transform-origin: center center;
-  animation: as-butterfly-wing 0.28s ease-in-out infinite;
-}
-
-.as-animate-firefly {
-  animation: as-firefly-drift 4.8s ease-in-out infinite;
-}
-
-.as-animate-float {
-  animation: as-sticker-float 5.5s ease-in-out infinite;
-}
-
-.as-animate-pop {
-  animation: as-sticker-pop 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes as-cat-walk-in {
-  0% {
-    opacity: 0;
-    transform: translateX(-140px);
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes as-cat-walk-out {
-  0% {
-    opacity: 1;
-    transform: translateX(0) scaleX(-1);
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-150px) scaleX(-1);
-  }
-}
-
-@keyframes as-cat-step-bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1.5deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(1.5deg);
-  }
-}
-
-@keyframes as-cat-paw-a {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(4px, -3px);
-  }
-}
-
-@keyframes as-cat-paw-b {
-  0%,
-  100% {
-    transform: translate(4px, -3px);
-  }
-  50% {
-    transform: translate(0, 0);
-  }
-}
-
-@keyframes as-magic-sparkle {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.4) rotate(0deg);
-  }
-  20% {
-    opacity: 1;
-    transform: translate(calc(var(--spark-x) * 0.2), calc(var(--spark-y) * 0.2)) scale(1.1) rotate(70deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--spark-x), var(--spark-y)) scale(0.35) rotate(240deg);
-  }
-}
-
-@keyframes as-magic-ring {
-  0% {
-    opacity: 0.95;
-    transform: scale(0.4);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(4.8);
-  }
-}
-
-@keyframes as-gitbot-tail {
-  0%,
-  100% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-}
-
-.as-cat-walk-in {
-  animation: as-cat-walk-in 850ms cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
-}
-
-.as-cat-walk-out {
-  animation: as-cat-walk-out 650ms cubic-bezier(0.45, 0, 0.75, 0.5) forwards;
-}
-
-.as-cat-step-bob {
-  animation: as-cat-step-bob 240ms ease-in-out infinite;
-}
-
-.as-cat-paw-a {
-  animation: as-cat-paw-a 240ms ease-in-out infinite;
-}
-
-.as-cat-paw-b {
-  animation: as-cat-paw-b 240ms ease-in-out infinite;
-}
-
-.as-gitbot-tail {
-  transform-box: fill-box;
-  transform-origin: 15% 85%;
-  animation: as-gitbot-tail 1400ms ease-in-out infinite;
-}
-
-.as-magic-ring {
-  animation: as-magic-ring 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.as-magic-sparkle {
-  animation: as-magic-sparkle 1300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-new(root) {
-  will-change: clip-path;
-}
-
-.as-offscreen-section {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 960px;
-}
-
-
-::view-transition-group(magic-cat-caster) {
-  z-index: 9999;
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-
-  .as-cat-walk-in,
-  .as-cat-walk-out,
-  .as-cat-step-bob,
-  .as-cat-paw-a,
-  .as-cat-paw-b,
-  .as-gitbot-tail,
-  .as-magic-ring,
-  .as-magic-sparkle,
-  .as-sticker-shower,
-  .as-curtain-sway,
-  .as-steam-rise,
-  .as-petal-drift,
-  .as-animate-meadow,
-  .as-animate-grass,
-  .as-animate-grass-alt,
-  .as-animate-butterfly-a,
-  .as-animate-butterfly-b,
-  .as-animate-butterfly-wing,
-  .as-animate-firefly,
-  .as-animate-float,
-  .as-animate-pop {
-    animation: none !important;
-  }
+  background-color: #09090b;
+  color: #ffffff;
+  --as-surface: #18181b;
+  --as-chrome: #202024;
+  --as-well: #27272a;
+  --as-raised: #2e2e33;
+  --as-line: rgba(255, 255, 255, 0.14);
+  --as-line-faint: rgba(255, 255, 255, 0.08);
+  --as-text-strong: #ffffff;
+  --as-text: #a1a1aa;
+  --as-text-faint: #71717a;
+  --as-bar: rgba(255, 255, 255, 0.12);
 }

@@ -1,12 +1,6 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { playMagicCastSound, warmTapAudio } from "@/lib/soundEffects";
-import {
-  MAGIC_CAT_EVENT,
-  MAGIC_CAT_RAISE_EVENT,
-  type MagicCatCastDetail,
-} from "./MagicCatThemeOverlay";
 
 const THEME_CHANGE_EVENT = "anistix-theme-change";
 
@@ -27,9 +21,6 @@ function getServerThemeSnapshot(): boolean {
   return false;
 }
 
-/**
- * Switches between Day Garden (light blue-and-white) and Night Garden (midnight blue) themes.
- */
 export function ThemeToggle() {
   const dark = useSyncExternalStore(
     subscribeTheme,
@@ -41,78 +32,23 @@ export function ThemeToggle() {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
-  function applyTheme(next: boolean) {
+  function toggle() {
+    const next = !dark;
     document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("theme", next ? "dark" : "light");
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }
 
-  function toggle() {
-    const next = !dark;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const startViewTransition = (
-      document as Document & {
-        startViewTransition?: (cb: () => void) => {
-          ready: Promise<void>;
-          finished: Promise<void>;
-        };
-      }
-    ).startViewTransition?.bind(document);
-
-    if (reducedMotion || !startViewTransition) {
-      applyTheme(next);
-      return;
-    }
-
-    const detail: MagicCatCastDetail = {
-      toDark: next,
-      onCastStart: () => {
-        playMagicCastSound(next);
-        window.dispatchEvent(new CustomEvent("anistix-meadow-pause", { detail: { paused: true } }));
-        const transition = startViewTransition(() => {
-          applyTheme(next);
-        });
-        transition.ready
-          .then(() => {
-            window.dispatchEvent(new Event(MAGIC_CAT_RAISE_EVENT));
-            document.documentElement.animate(
-              {
-                clipPath: [
-                  "circle(0% at 96px calc(100% - 92px))",
-                  "circle(165% at 96px calc(100% - 92px))",
-                ],
-              },
-              {
-                duration: 1350,
-                easing: "cubic-bezier(0.22, 0.85, 0.35, 1)",
-                pseudoElement: "::view-transition-new(root)",
-              }
-            );
-          })
-          .catch(() => {
-            // Ignore aborted transitions on rapid repeat clicks
-          });
-        transition.finished.finally(() => {
-          window.dispatchEvent(new CustomEvent("anistix-meadow-pause", { detail: { paused: false } }));
-        });
-      },
-    };
-
-    window.dispatchEvent(new CustomEvent(MAGIC_CAT_EVENT, { detail }));
-  }
-
   return (
     <button
       type="button"
-      onPointerDown={warmTapAudio}
       onClick={toggle}
-      aria-label={dark ? "Switch to light day garden theme" : "Switch to dark night garden theme"}
-      title={dark ? "Switch to Day Garden (Light)" : "Switch to Night Garden (Dark)"}
-      className="inline-flex h-9 w-15 items-center rounded-full border border-as-line bg-as-chrome/80 p-1 transition-colors hover:bg-as-chrome cursor-pointer"
+      aria-label="Toggle theme"
+      className="inline-flex h-9 w-16 items-center rounded-full border border-as-line bg-as-well p-1 cursor-pointer"
     >
       <span
-        className={`inline-flex size-6.5 items-center justify-center rounded-full bg-as-accent text-as-accent-text shadow-xs transition-transform duration-200 ${
-          dark ? "translate-x-6.5" : "translate-x-0"
+        className={`inline-flex size-7 items-center justify-center rounded-full bg-as-accent text-as-accent-text text-xs transition-transform duration-200 ${
+          dark ? "translate-x-7" : "translate-x-0"
         }`}
       >
         {dark ? (
