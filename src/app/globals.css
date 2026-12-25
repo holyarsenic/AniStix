@@ -238,6 +238,23 @@ body {
   }
 }
 
+@keyframes as-energy-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+    opacity: 0.78;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 1;
+  }
+}
+
+.as-energy-line {
+  background: linear-gradient(90deg, transparent, var(--as-brand-red), var(--as-brand-cobalt), transparent);
+  background-size: 200% 100%;
+  animation: as-energy-shift 6s ease-in-out infinite;
+}
+
 .as-animate-in {
   animation: as-fade-up 420ms var(--ease-emphasized) both;
 }
@@ -259,7 +276,8 @@ body {
 
   .as-animate-in,
   .as-float,
-  .as-modal-in {
+  .as-modal-in,
+  .as-energy-line {
     animation: none;
   }
 }

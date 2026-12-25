@@ -45,10 +45,10 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={dark}
-      className="inline-flex h-8.5 w-15 items-center rounded-full border border-as-line bg-as-well p-1 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-cobalt cursor-pointer"
+      className="group relative inline-flex h-8.5 w-15 items-center rounded-full border border-as-line bg-as-well p-1 transition-[border-color,background-color] duration-150 hover:border-as-text-faint in-[.dark]:border-white/20 in-[.dark]:bg-[#121218] in-[.dark]:hover:border-white/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-cobalt cursor-pointer"
     >
       <span
-        className={`inline-flex size-6.5 items-center justify-center rounded-full bg-as-accent text-as-accent-text text-xs transition-transform duration-200 motion-reduce:transition-none ${
+        className={`inline-flex size-6.5 items-center justify-center rounded-full bg-as-accent text-as-accent-text text-xs transition-transform duration-200 ease-[var(--ease-emphasized)] group-active:scale-95 motion-reduce:transition-none ${
           dark ? "translate-x-6.5" : "translate-x-0"
         }`}
       >

@@ -38,8 +38,9 @@ export function CopyButton({
     }
   }
 
-  const baseStyles =
-    variant === "brand"
+  const baseStyles = copied
+    ? "bg-emerald-600 text-white border-emerald-500/80"
+    : variant === "brand"
       ? "bg-as-brand-red text-as-brand-red-fg border-transparent hover:bg-as-brand-red-hover"
       : variant === "primary"
         ? "bg-as-accent text-as-accent-text border-transparent hover:brightness-110"
