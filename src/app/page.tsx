@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import {
   AshenVow,
   GitBotWave,
@@ -8,6 +9,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { HeroStage } from "@/components/HeroStage";
 import { MiniStickerSheet } from "@/components/MiniStickerSheet";
 import { PopSticker } from "@/components/PopSticker";
+import { SponsorSlots } from "@/components/SponsorSlots";
 
 const FAQS = [
   {
@@ -126,57 +128,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Sponsors Section — Dark Navy with Electric-Blue Identity */}
-      <section id="sponsor" className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
-        <div className="relative overflow-hidden rounded-2xl border border-blue-500/55 bg-gradient-to-br from-[#071022] via-[#0c1b3a] to-[#081226] px-6 py-10 text-white shadow-[0_0_40px_-16px_rgba(37,99,235,0.55)] sm:px-10 sm:py-12">
-          {/* Subtle top electric-blue rim highlight */}
+      {/* Sponsors Section — Option A Charcoal Collector Tickets */}
+      <section
+        id="sponsor"
+        className="w-full bg-as-canvas as-halftone px-4 py-12 sm:px-6 sm:py-16"
+      >
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-as-line bg-as-surface px-6 py-9 shadow-[0_14px_38px_-18px_rgba(11,11,13,0.18)] in-[.dark]:border-white/14 in-[.dark]:bg-[#0e0e14] in-[.dark]:shadow-[0_20px_48px_-24px_rgba(0,0,0,0.85)] sm:px-10 sm:py-11">
+          {/* Crisp red → electric-blue hairline rim across top edge */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/80 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-as-brand-red via-as-brand-red/75 to-as-brand-cobalt"
           />
 
-          {/* Subtle atmospheric Mount Fuji & pagoda silhouette */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 480 200"
-            className="pointer-events-none absolute right-0 top-0 h-full w-auto max-w-[65%] opacity-25"
-            fill="none"
-          >
-            <path
-              d="M120 200 L248 48 Q264 34 280 48 L410 200 Z"
-              fill="#1d4ed8"
-              fillOpacity="0.45"
-            />
-            <path
-              d="M225 76 L248 48 Q264 34 280 48 L302 76 L284 70 L272 82 L262 68 L248 80 L238 69 Z"
-              fill="#93c5fd"
-              fillOpacity="0.35"
-            />
-            <path
-              d="M0 200 Q110 142 220 176 Q335 128 480 182 L480 200 Z"
-              fill="#0f2554"
-              fillOpacity="0.8"
-            />
-            {/* Minimal pagoda silhouette */}
-            <g fill="#09152f" fillOpacity="0.9">
-              <rect x="332" y="138" width="28" height="36" />
-              <path d="M318 140 L346 128 L374 140 Z" />
-              <rect x="336" y="114" width="20" height="16" />
-              <path d="M324 116 L346 106 L368 116 Z" />
-              <rect x="344" y="92" width="4" height="16" />
-            </g>
-          </svg>
-
-          <div className="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+          {/* Header Row */}
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div>
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-blue-200/85">
-                Open Slots · Community Backed
-              </span>
-              <h2 className="mt-2 text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-as-text-faint">
+                <span
+                  aria-hidden="true"
+                  className="inline-block size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)]"
+                />
+                <span>3 Spots Open · Community Backed</span>
+              </div>
+              <h2 className="mt-2.5 text-3xl font-black uppercase leading-none tracking-tight text-as-text-strong sm:text-4xl">
                 Sponsors
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-blue-100/80">
-                Put your product or dev tool in front of React &amp; Next.js developers. Three featured homepage spots are currently open.
+              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-as-text">
+                Back open-source anime stickers for React &amp; Next.js developers.
               </p>
             </div>
 
@@ -184,35 +162,18 @@ export default function Home() {
               href="https://x.com/holyarsenic"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 shrink-0 items-center justify-center rounded-full border border-blue-300/60 bg-[#09152f]/80 px-5 text-xs font-black uppercase tracking-wider text-white backdrop-blur-sm transition-[background-color,border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:border-blue-300 hover:bg-blue-500/25 hover:shadow-[0_0_20px_-4px_rgba(59,130,246,0.65)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 motion-reduce:transition-none"
+              className="group inline-flex h-10 shrink-0 items-center justify-center gap-2 self-start rounded-full border border-as-brand-red/75 bg-as-brand-red px-5 text-xs font-black uppercase tracking-wider text-as-brand-red-fg transition-[background-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:bg-as-brand-red-hover hover:shadow-[0_0_22px_-4px_rgba(220,38,38,0.65)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-cobalt sm:self-auto motion-reduce:transition-none"
             >
-              𝕏 Contact on X
+              <span>Become a Sponsor</span>
+              <ArrowRight
+                className="size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
             </a>
           </div>
 
-          <div className="relative z-10 mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {[1, 2, 3].map((slot) => (
-              <a
-                key={slot}
-                href="https://x.com/holyarsenic"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-24 items-center justify-center gap-3.5 rounded-xl border border-dashed border-blue-400/50 bg-[#071022]/65 px-5 text-white backdrop-blur-sm transition-[background-color,border-color,box-shadow,transform] duration-180 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-[#0d1d3d]/80 hover:shadow-[0_0_24px_-8px_rgba(59,130,246,0.6)] active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 motion-reduce:transition-none"
-              >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-dashed border-blue-300/70 font-mono text-base font-bold text-blue-200 transition-[transform,border-color,color] duration-150 group-hover:scale-110 group-hover:border-blue-200 group-hover:text-white motion-reduce:transition-none">
-                  +
-                </span>
-                <div className="text-left">
-                  <span className="block font-mono text-xs font-bold uppercase tracking-wider text-white">
-                    Your Logo
-                  </span>
-                  <span className="block text-[11px] text-blue-200/80">
-                    Slot 0{slot} · Open
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
+          {/* 3 Interactive 3D-Tilt Collector-Ticket Sponsor Cards */}
+          <SponsorSlots />
         </div>
       </section>
 

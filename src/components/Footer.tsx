@@ -1,38 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Package } from "lucide-react";
+import { FlameField } from "./FlameField";
+import { ParticleFlameBanner } from "./ParticleFlameBanner";
 
 export function Footer() {
   return (
     <footer className="relative z-10 mt-auto w-full bg-as-canvas">
-      {/* Original signature red & blue flame illustration with soft bottom seam blend */}
-      <div className="relative w-full overflow-hidden">
-        {/* Subtle ambient red/blue atmospheric glow behind flames in dark mode */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-24 opacity-0 in-[.dark]:opacity-100"
-        >
-          <div className="absolute left-[18%] bottom-0 h-24 w-64 rounded-full bg-as-brand-cobalt/25 blur-[70px]" />
-          <div className="absolute left-[46%] bottom-0 h-24 w-72 rounded-full bg-as-brand-red/25 blur-[75px]" />
-          <div className="absolute right-[16%] bottom-0 h-24 w-64 rounded-full bg-as-brand-red/22 blur-[70px]" />
-        </div>
-
-        <div className="relative z-10 aspect-[2172/276] w-full overflow-hidden">
-          <Image
-            src="/footer-anistix-fire.webp"
-            alt="AniStix flames"
-            width={2172}
-            height={358}
-            unoptimized
-            className="block h-full w-full select-none object-cover object-top"
-          />
-          {/* Melts the bottom cut edge smoothly into the deep ink footer */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-as-footer-bg via-as-footer-bg/35 to-transparent sm:h-9"
-          />
-        </div>
-      </div>
+      {/* Interactive WebGL GPU Particle Flame Sculpture (falls back cleanly to static footer-anistix-fire.webp) */}
+      <ParticleFlameBanner />
 
       {/* High-contrast deep ink footer body */}
       <div className="relative z-10 -mt-px w-full overflow-hidden bg-as-footer-bg text-as-footer-fg">
@@ -44,6 +19,9 @@ export function Footer() {
           <div className="absolute -bottom-16 -left-16 h-52 w-72 rounded-full bg-as-brand-red/24 blur-[90px]" />
           <div className="absolute -bottom-16 -right-16 h-52 w-72 rounded-full bg-as-brand-cobalt/26 blur-[90px]" />
         </div>
+
+        {/* Interactive Katana-Cut Corner Flames */}
+        <FlameField variant="footer" />
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 pt-9 pb-2 sm:px-8 sm:pt-11">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:items-start">

@@ -27,42 +27,36 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+
+      if (pathname !== "/") {
+        setActiveSection(null);
+        return;
+      }
+
+      const probeY = window.innerHeight * 0.42;
+      let current: string | null = null;
+
+      for (const id of ["sponsor", "faq"]) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY * 0.5) {
+          current = id;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (pathname !== "/") return;
-
-    const sectionIds = ["sponsor", "faq"];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
-        } else if (window.scrollY < 400) {
-          setActiveSection(null);
-        }
-      },
-      {
-        rootMargin: "-25% 0px -45% 0px",
-        threshold: [0.15, 0.35, 0.6],
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [pathname]);
 
   function isLinkActive(link: (typeof NAV_LINKS)[number]): boolean {
