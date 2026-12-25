@@ -5,36 +5,50 @@ import { Package } from "lucide-react";
 export function Footer() {
   return (
     <footer className="relative z-10 mt-auto w-full bg-as-canvas">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <Image
-          src="/footer-anistix-fire.webp"
-          alt="AniStix flames"
-          width={2172}
-          height={358}
-          unoptimized
-          className="block h-auto w-full select-none"
-        />
+      {/* Full-bleed flame strip cropped non-destructively right above the flat red base slab */}
+      <div className="relative w-full overflow-hidden">
+        <div className="aspect-[2172/276] w-full overflow-hidden">
+          <Image
+            src="/footer-anistix-fire.webp"
+            alt="AniStix flames"
+            width={2172}
+            height={358}
+            unoptimized
+            className="block h-full w-full select-none object-cover object-top"
+          />
+        </div>
+      </div>
 
-        {/* Red footer body */}
-        <div className="relative z-10 -mt-px overflow-hidden bg-[#d62828] px-6 pt-4 pb-3 text-[#09090b] sm:px-8">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:items-center">
+      {/* High-contrast deep ink footer body */}
+      <div className="relative z-10 -mt-px w-full overflow-hidden bg-as-footer-bg text-as-footer-fg">
+        <div className="mx-auto max-w-5xl px-6 pt-8 pb-4 sm:px-8">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:items-center">
             <div>
-              <h3 className="text-xs font-black uppercase tracking-wider">
+              <h3 className="text-xs font-black uppercase tracking-widest text-as-footer-fg">
                 Navigation
               </h3>
-              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold sm:flex-col">
+              <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-semibold text-as-footer-muted sm:flex-col">
                 <li>
-                  <Link href="/stickers" className="hover:underline">
+                  <Link
+                    href="/stickers"
+                    className="rounded-sm transition-colors duration-150 hover:text-as-footer-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-footer-fg"
+                  >
                     Stickers
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#sponsor" className="hover:underline">
+                  <Link
+                    href="/#sponsor"
+                    className="rounded-sm transition-colors duration-150 hover:text-as-footer-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-footer-fg"
+                  >
                     Sponsors
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#faq" className="hover:underline">
+                  <Link
+                    href="/#faq"
+                    className="rounded-sm transition-colors duration-150 hover:text-as-footer-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-footer-fg"
+                  >
                     FAQ
                   </Link>
                 </li>
@@ -42,30 +56,30 @@ export function Footer() {
             </div>
 
             <div className="flex flex-col items-start sm:items-center sm:text-center">
-              <h3 className="text-xs font-black uppercase tracking-wider">
+              <h3 className="text-xs font-black uppercase tracking-widest text-as-footer-fg">
                 Say Hi!
               </h3>
-              <p className="mt-1 text-xs font-semibold">
+              <p className="mt-1.5 text-xs font-medium text-as-footer-muted">
                 Want to sponsor or collaborate?
               </p>
               <a
                 href="https://x.com/holyarsenic"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2.5 inline-flex h-8 items-center justify-center rounded-full bg-[#09090b] px-5 text-[11px] font-black uppercase tracking-wider text-white transition-transform duration-150 hover:scale-105 active:scale-95"
+                className="mt-3 inline-flex h-9 items-center justify-center rounded-full bg-as-footer-btn-bg px-5 text-xs font-black uppercase tracking-wider text-as-footer-btn-fg transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-footer-fg motion-reduce:transition-none"
               >
                 Reach Out
               </a>
             </div>
 
             <div className="flex flex-col items-start sm:items-end sm:text-right">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <a
                   href="https://x.com/holyarsenic"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="X / Twitter"
-                  className="inline-flex size-8 items-center justify-center rounded-full bg-[#09090b] text-white transition-transform duration-150 hover:rotate-6 hover:scale-110 active:scale-95"
+                  className="inline-flex size-8 items-center justify-center rounded-full bg-as-footer-btn-bg text-as-footer-btn-fg transition-transform duration-150 hover:rotate-6 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-footer-fg motion-reduce:transition-none"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -80,7 +94,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="inline-flex size-8 items-center justify-center rounded-full bg-[#09090b] text-white transition-transform duration-150 hover:rotate-6 hover:scale-110 active:scale-95"
+                  className="inline-flex size-8 items-center justify-center rounded-full bg-as-footer-btn-bg text-as-footer-btn-fg transition-transform duration-150 hover:rotate-6 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-footer-fg motion-reduce:transition-none"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -95,21 +109,21 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="npm"
-                  className="inline-flex size-8 items-center justify-center rounded-full bg-[#09090b] text-white transition-transform duration-150 hover:rotate-6 hover:scale-110 active:scale-95"
+                  className="inline-flex size-8 items-center justify-center rounded-full bg-as-footer-btn-bg text-as-footer-btn-fg transition-transform duration-150 hover:rotate-6 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-footer-fg motion-reduce:transition-none"
                 >
                   <Package className="size-4" aria-hidden="true" />
                 </a>
               </div>
-              <div className="mt-2.5 text-xs font-bold">
+              <div className="mt-3 text-xs font-medium text-as-footer-muted">
                 &copy; 2026 AniStix · MIT License
               </div>
             </div>
           </div>
 
-          {/* Giant bottom wordmark */}
+          {/* Monumental high-contrast bottom wordmark */}
           <div
             aria-hidden="true"
-            className="overflow-hidden pt-3 text-center font-black uppercase leading-[0.82] tracking-tighter text-[#1e40af] select-none text-[14vw] sm:text-[10vw] lg:text-[132px]"
+            className="mt-5 overflow-hidden text-center font-black uppercase leading-[0.82] tracking-tighter text-as-footer-wordmark select-none text-[16vw] sm:text-[11vw] lg:text-[148px]"
           >
             ANISTIX
           </div>

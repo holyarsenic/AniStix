@@ -43,12 +43,13 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle theme"
-      className="inline-flex h-9 w-16 items-center rounded-full border border-as-line bg-as-well p-1 cursor-pointer"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={dark}
+      className="inline-flex h-8.5 w-15 items-center rounded-full border border-as-line bg-as-well p-1 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-cobalt cursor-pointer"
     >
       <span
-        className={`inline-flex size-7 items-center justify-center rounded-full bg-as-accent text-as-accent-text text-xs transition-transform duration-200 ${
-          dark ? "translate-x-7" : "translate-x-0"
+        className={`inline-flex size-6.5 items-center justify-center rounded-full bg-as-accent text-as-accent-text text-xs transition-transform duration-200 motion-reduce:transition-none ${
+          dark ? "translate-x-6.5" : "translate-x-0"
         }`}
       >
         {dark ? (

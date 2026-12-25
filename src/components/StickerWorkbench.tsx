@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   Akari,
   AshenVow,
@@ -331,12 +332,19 @@ export function StickerWorkbench() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActivePack(pack.id)}
-                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tracking-tight whitespace-nowrap cursor-pointer ${
+                className={`relative isolate inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tracking-tight whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-as-brand-cobalt cursor-pointer ${
                   active
-                    ? "border-as-accent bg-as-accent text-as-accent-text"
-                    : "border-transparent bg-as-well/60 text-as-text"
+                    ? "border-transparent text-as-accent-text"
+                    : "border-transparent bg-as-well/60 text-as-text hover:text-as-text-strong"
                 }`}
               >
+                {active && (
+                  <motion.span
+                    layoutId="workbench-pack-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-xl bg-as-accent"
+                  />
+                )}
                 <span>{pack.label}</span>
                 <span
                   className={`font-mono text-[10px] ${
@@ -405,132 +413,144 @@ export function StickerWorkbench() {
         </div>
       </div>
 
-      {isPreviewOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeSticker.name} settings`}
-          onClick={() => setIsPreviewOpen(false)}
-        >
-          <div
-            className="as-modal-in max-h-[calc(100vh-5rem)] w-full max-w-3xl overflow-y-auto rounded-3xl border border-as-line-faint bg-as-surface p-5 sm:p-6"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {isPreviewOpen && (
+          <motion.div
+            key="preview-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeSticker.name} settings`}
+            onClick={() => setIsPreviewOpen(false)}
           >
-            <div className="mb-5 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-lg font-bold tracking-tight text-as-text-strong">
-                  {activeSticker.name}
-                </h2>
-                <span className="rounded-full bg-as-well px-2.5 py-0.5 font-mono text-[11px] font-medium text-as-text-faint">
-                  {activeSticker.pack}
-                </span>
+            <motion.div
+              key="preview-dialog"
+              initial={{ opacity: 0, scale: 0.95, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="max-h-[calc(100vh-5rem)] w-full max-w-3xl overflow-y-auto rounded-3xl border-2 border-as-ink bg-as-surface p-5 as-print-shadow sm:p-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-5 flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <h2 className="text-lg font-bold tracking-tight text-as-text-strong">
+                    {activeSticker.name}
+                  </h2>
+                  <span className="rounded-full bg-as-well px-2.5 py-0.5 font-mono text-[11px] font-medium text-as-text-faint">
+                    {activeSticker.pack}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsPreviewOpen(false)}
+                  aria-label="Close sticker settings"
+                  className="inline-flex size-8 items-center justify-center rounded-full bg-as-well text-base text-as-text transition-colors duration-150 hover:text-as-text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-cobalt cursor-pointer"
+                >
+                  ×
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsPreviewOpen(false)}
-                aria-label="Close sticker settings"
-                className="inline-flex size-8 items-center justify-center rounded-full bg-as-well text-base text-as-text cursor-pointer"
-              >
-                ×
-              </button>
-            </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_1.1fr]">
-              <div
-                ref={previewRef}
-                className={`flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-as-line-faint p-4 md:h-[320px] ${stageGroundClass}`}
-              >
-                {stickerElement}
-              </div>
-
-              <div className="flex flex-col justify-between space-y-5">
-                <div className="space-y-4 rounded-2xl bg-as-well/60 p-4">
-                  <label className="flex items-center gap-3">
-                    <span className="w-20 shrink-0 text-xs font-medium text-as-text">
-                      Size
-                    </span>
-                    <input
-                      type="range"
-                      min={72}
-                      max={220}
-                      step={4}
-                      value={size}
-                      onChange={(e) => setSize(Number(e.target.value))}
-                      className="h-1.5 flex-1 cursor-pointer accent-as-accent"
-                    />
-                    <span className="w-11 shrink-0 text-right font-mono text-xs font-medium text-as-text-strong">
-                      {size}px
-                    </span>
-                  </label>
-
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-as-text">
-                      Background
-                    </span>
-                    <div className="flex items-center gap-2">
-                      {STAGE_BACKGROUNDS.map((bg) => {
-                        const active = stageBg === bg.id;
-                        const swatchClass =
-                          bg.id === "paper" ? "bg-[#ffffff]" : "bg-[#09090b]";
-                        return (
-                          <button
-                            key={bg.id}
-                            type="button"
-                            onClick={() => setStageBg(bg.id)}
-                            aria-label={`${bg.label} background`}
-                            title={bg.label}
-                            className={`size-6 rounded-full border border-as-line cursor-pointer ${swatchClass} ${
-                              active
-                                ? "ring-2 ring-as-text-strong ring-offset-2 ring-offset-as-surface"
-                                : "opacity-75 hover:opacity-100"
-                            }`}
-                          />
-                        );
-                      })}
-                    </div>
-                  </div>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_1.1fr]">
+                <div
+                  ref={previewRef}
+                  className={`flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-as-line-faint p-4 md:h-[320px] ${stageGroundClass}`}
+                >
+                  {stickerElement}
                 </div>
 
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-as-text-strong">
-                      Usage
-                    </span>
-                    {svgMarkup && (
-                      <button
-                        type="button"
-                        onClick={handleDownloadSvg}
-                        className="inline-flex h-7 items-center justify-center rounded-lg bg-as-well px-2.5 text-[11px] font-medium text-as-text-strong cursor-pointer"
-                      >
-                        ↓ Download SVG
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="overflow-hidden rounded-2xl border border-as-line-faint bg-as-well/60">
-                    <div className="flex items-center justify-between border-b border-as-line-faint px-3.5 py-2">
-                      <span className="font-mono text-[11px] text-as-text-faint">
-                        &lt;{activeSticker.componentName} /&gt;
+                <div className="flex flex-col justify-between space-y-5">
+                  <div className="space-y-4 rounded-2xl bg-as-well/60 p-4">
+                    <label className="flex items-center gap-3">
+                      <span className="w-20 shrink-0 text-xs font-medium text-as-text">
+                        Size
                       </span>
-                      <CopyButton
-                        text={tsxSnippet}
-                        label="Copy code"
-                        copiedLabel="Copied!"
-                        variant="primary"
-                        className="h-7 rounded-lg px-2.5 text-[11px] font-medium"
+                      <input
+                        type="range"
+                        min={72}
+                        max={220}
+                        step={4}
+                        value={size}
+                        onChange={(e) => setSize(Number(e.target.value))}
+                        className="h-1.5 flex-1 cursor-pointer accent-as-accent"
                       />
+                      <span className="w-11 shrink-0 text-right font-mono text-xs font-medium text-as-text-strong">
+                        {size}px
+                      </span>
+                    </label>
+
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-medium text-as-text">
+                        Background
+                      </span>
+                      <div className="flex items-center gap-2">
+                        {STAGE_BACKGROUNDS.map((bg) => {
+                          const active = stageBg === bg.id;
+                          const swatchClass =
+                            bg.id === "paper" ? "bg-[#ffffff]" : "bg-[#09090b]";
+                          return (
+                            <button
+                              key={bg.id}
+                              type="button"
+                              onClick={() => setStageBg(bg.id)}
+                              aria-label={`${bg.label} background`}
+                              title={bg.label}
+                              className={`size-6 rounded-full border border-as-line cursor-pointer ${swatchClass} ${
+                                active
+                                  ? "ring-2 ring-as-text-strong ring-offset-2 ring-offset-as-surface"
+                                  : "opacity-75 hover:opacity-100"
+                              }`}
+                            />
+                          );
+                        })}
+                      </div>
                     </div>
-                    <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-5 text-as-text-strong">
-                      <code>{tsxSnippet}</code>
-                    </pre>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-as-text-strong">
+                        Usage
+                      </span>
+                      {svgMarkup && (
+                        <button
+                          type="button"
+                          onClick={handleDownloadSvg}
+                          className="inline-flex h-7 items-center justify-center rounded-lg bg-as-well px-2.5 text-[11px] font-medium text-as-text-strong cursor-pointer"
+                        >
+                          ↓ Download SVG
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="overflow-hidden rounded-2xl border border-as-line-faint bg-as-well/60">
+                      <div className="flex items-center justify-between border-b border-as-line-faint px-3.5 py-2">
+                        <span className="font-mono text-[11px] text-as-text-faint">
+                          &lt;{activeSticker.componentName} /&gt;
+                        </span>
+                        <CopyButton
+                          text={tsxSnippet}
+                          label="Copy code"
+                          copiedLabel="Copied!"
+                          variant="primary"
+                          className="h-7 rounded-lg px-2.5 text-[11px] font-medium"
+                        />
+                      </div>
+                      <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-5 text-as-text-strong">
+                        <code>{tsxSnippet}</code>
+                      </pre>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

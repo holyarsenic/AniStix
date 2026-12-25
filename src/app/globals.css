@@ -2,54 +2,109 @@
 
 :root {
   color-scheme: light;
-  --background: #f1f2f5;
-  --foreground: #27272a;
+  --background: #f7f7fa;
+  --foreground: #3a3a44;
 
+  /* Core Surfaces & Neutrals (60-80% of UI) */
   --as-canvas: var(--background);
   --as-surface: #ffffff;
-  --as-chrome: #e4e5ea;
-  --as-well: #e8e9ee;
-  --as-raised: #dfe1e7;
-  --as-line: rgba(9, 9, 11, 0.2);
-  --as-line-faint: rgba(9, 9, 11, 0.12);
-  --as-text-strong: #09090b;
-  --as-text: #3f3f46;
-  --as-text-faint: #52525b;
-  --as-accent: #09090b;
-  --as-accent-soft: rgba(9, 9, 11, 0.08);
+  --as-chrome: #ebecf2;
+  --as-well: #efeff4;
+  --as-raised: #e5e6ee;
+  --as-ink: #0b0b0d;
+  --as-line: rgba(11, 11, 13, 0.2);
+  --as-line-faint: rgba(11, 11, 13, 0.11);
+  --as-text-strong: #0b0b0d;
+  --as-text: #3a3a44;
+  --as-text-faint: #595a66;
+  --as-bar: rgba(11, 11, 13, 0.12);
+
+  /* Primary UI Accent (monochrome ink; brand accents carry strict roles below) */
+  --as-accent: #0b0b0d;
+  --as-accent-soft: rgba(11, 11, 13, 0.08);
   --as-accent-text: #ffffff;
   --as-accent-2: #52525b;
-  --as-bar: rgba(9, 9, 11, 0.12);
 
-  --as-shadow-ground: 0 4px 16px rgba(0, 0, 0, 0.05);
-  --as-shadow-hero: 0 16px 40px -12px rgba(0, 0, 0, 0.1);
-  --as-shadow-satellite: 0 10px 28px -8px rgba(0, 0, 0, 0.14);
+  /* Brand Role Tokens: Red = CTAs/emphasis, Cobalt = interactive/code/sponsors */
+  --as-brand-red: #c81e1e;
+  --as-brand-red-hover: #a61818;
+  --as-brand-red-fg: #ffffff;
+  --as-brand-cobalt: #1d4ed8;
+  --as-brand-cobalt-hover: #1e40af;
+  --as-brand-cobalt-soft: rgba(29, 78, 216, 0.1);
+  --as-brand-cobalt-muted: #dbeafe;
+  --as-brand-cobalt-fg: #ffffff;
+
+  /* High-Contrast Footer Surface */
+  --as-footer-bg: #0b0b0d;
+  --as-footer-fg: #ffffff;
+  --as-footer-muted: #d4d4dc;
+  --as-footer-btn-bg: #ffffff;
+  --as-footer-btn-fg: #0b0b0d;
+  --as-footer-wordmark: #ffffff;
+
+  /* Elevation & Print Offset Shadows */
+  --as-shadow-ground: 0 4px 16px rgba(11, 11, 13, 0.05);
+  --as-shadow-hero: 0 16px 40px -12px rgba(11, 11, 13, 0.12);
+  --as-shadow-satellite: 0 10px 28px -8px rgba(11, 11, 13, 0.14);
+  --as-shadow-print: 3px 3px 0 #0b0b0d;
+  --as-shadow-print-sm: 2px 2px 0 #0b0b0d;
+
+  /* Motion Tokens */
+  --duration-fast: 120ms;
+  --duration-default: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root.dark {
   color-scheme: dark;
-  --background: #09090b;
-  --foreground: #a1a1aa;
+  --background: #0b0b0f;
+  --foreground: #b8b8c4;
 
+  /* Core Surfaces & Neutrals (separate dark scale, not inverted) */
   --as-canvas: var(--background);
-  --as-surface: #141417;
-  --as-chrome: #1c1c21;
-  --as-well: #18181b;
-  --as-raised: #27272a;
-  --as-line: rgba(255, 255, 255, 0.14);
-  --as-line-faint: rgba(255, 255, 255, 0.08);
-  --as-text-strong: #ffffff;
-  --as-text: #a1a1aa;
-  --as-text-faint: #71717a;
-  --as-accent: #ffffff;
-  --as-accent-soft: rgba(255, 255, 255, 0.12);
-  --as-accent-text: #09090b;
-  --as-accent-2: #d4d4d8;
+  --as-surface: #141419;
+  --as-chrome: #1c1c23;
+  --as-well: #101016;
+  --as-raised: #23232c;
+  --as-ink: #f4f4f6;
+  --as-line: rgba(255, 255, 255, 0.15);
+  --as-line-faint: rgba(255, 255, 255, 0.09);
+  --as-text-strong: #f8fafc;
+  --as-text: #b8b8c4;
+  --as-text-faint: #848494;
   --as-bar: rgba(255, 255, 255, 0.12);
+
+  --as-accent: #f4f4f6;
+  --as-accent-soft: rgba(255, 255, 255, 0.12);
+  --as-accent-text: #0b0b0f;
+  --as-accent-2: #d4d4d8;
+
+  --as-brand-red: #dc2626;
+  --as-brand-red-hover: #b91c1c;
+  --as-brand-red-fg: #ffffff;
+  --as-brand-cobalt: #2563eb;
+  --as-brand-cobalt-hover: #1d4ed8;
+  --as-brand-cobalt-soft: rgba(37, 99, 235, 0.18);
+  --as-brand-cobalt-muted: #bfdbfe;
+  --as-brand-cobalt-fg: #ffffff;
+
+  --as-footer-bg: #070709;
+  --as-footer-fg: #f8fafc;
+  --as-footer-muted: #c7c7d1;
+  --as-footer-btn-bg: #f8fafc;
+  --as-footer-btn-fg: #070709;
+  --as-footer-wordmark: #f4f4f6;
 
   --as-shadow-ground: 0 8px 24px rgba(0, 0, 0, 0.5);
   --as-shadow-hero: 0 20px 48px rgba(0, 0, 0, 0.7);
   --as-shadow-satellite: 0 12px 32px rgba(0, 0, 0, 0.75);
+  --as-shadow-print: 0 6px 18px rgba(0, 0, 0, 0.55);
+  --as-shadow-print-sm: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
@@ -62,6 +117,7 @@
   --color-as-chrome: var(--as-chrome);
   --color-as-well: var(--as-well);
   --color-as-raised: var(--as-raised);
+  --color-as-ink: var(--as-ink);
   --color-as-line: var(--as-line);
   --color-as-line-faint: var(--as-line-faint);
   --color-as-text-strong: var(--as-text-strong);
@@ -72,8 +128,20 @@
   --color-as-accent-text: var(--as-accent-text);
   --color-as-accent-2: var(--as-accent-2);
   --color-as-bar: var(--as-bar);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-as-brand-red: var(--as-brand-red);
+  --color-as-brand-red-hover: var(--as-brand-red-hover);
+  --color-as-brand-red-fg: var(--as-brand-red-fg);
+  --color-as-brand-cobalt: var(--as-brand-cobalt);
+  --color-as-brand-cobalt-hover: var(--as-brand-cobalt-hover);
+  --color-as-brand-cobalt-soft: var(--as-brand-cobalt-soft);
+  --color-as-brand-cobalt-muted: var(--as-brand-cobalt-muted);
+  --color-as-brand-cobalt-fg: var(--as-brand-cobalt-fg);
+  --color-as-footer-bg: var(--as-footer-bg);
+  --color-as-footer-fg: var(--as-footer-fg);
+  --color-as-footer-muted: var(--as-footer-muted);
+  --color-as-footer-btn-bg: var(--as-footer-btn-bg);
+  --color-as-footer-btn-fg: var(--as-footer-btn-fg);
+  --color-as-footer-wordmark: var(--as-footer-wordmark);
 }
 
 body {
@@ -85,7 +153,7 @@ body {
 
 .as-halftone {
   background-image: radial-gradient(var(--as-line) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-size: 16px 16px;
 }
 
 .as-checkerboard {
@@ -102,57 +170,41 @@ body {
 .as-ground-paper {
   color-scheme: only light;
   background-color: #ffffff;
-  color: #09090b;
-  --as-surface: #f4f4f5;
-  --as-chrome: #e4e4e7;
-  --as-well: #ededf0;
-  --as-raised: #e4e4e7;
-  --as-line: rgba(9, 9, 11, 0.14);
-  --as-line-faint: rgba(9, 9, 11, 0.08);
-  --as-text-strong: #09090b;
-  --as-text: #3f3f46;
-  --as-text-faint: #71717a;
-  --as-bar: rgba(9, 9, 11, 0.1);
+  color: #0b0b0d;
+  --as-surface: #f4f4f6;
+  --as-chrome: #e5e6ee;
+  --as-well: #efeff4;
+  --as-raised: #e5e6ee;
+  --as-line: rgba(11, 11, 13, 0.14);
+  --as-line-faint: rgba(11, 11, 13, 0.08);
+  --as-text-strong: #0b0b0d;
+  --as-text: #3a3a44;
+  --as-text-faint: #595a66;
+  --as-bar: rgba(11, 11, 13, 0.1);
 }
 
 .as-ground-studio {
   color-scheme: only dark;
-  background-color: #09090b;
+  background-color: #0b0b0f;
   color: #ffffff;
-  --as-surface: #18181b;
-  --as-chrome: #202024;
-  --as-well: #27272a;
-  --as-raised: #2e2e33;
+  --as-surface: #141419;
+  --as-chrome: #1c1c23;
+  --as-well: #181820;
+  --as-raised: #23232c;
   --as-line: rgba(255, 255, 255, 0.14);
   --as-line-faint: rgba(255, 255, 255, 0.08);
-  --as-text-strong: #ffffff;
-  --as-text: #a1a1aa;
-  --as-text-faint: #71717a;
+  --as-text-strong: #f8fafc;
+  --as-text: #b8b8c4;
+  --as-text-faint: #848494;
   --as-bar: rgba(255, 255, 255, 0.12);
 }
 
-.navbar {
-  background: #111;
-  border: #bb2424 2px solid;
-  padding: 10px 20px;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    calc(100% - 40px) 100%,
-    0 100%
-  );
+.as-print-shadow {
+  box-shadow: var(--as-shadow-print);
 }
 
-.navbar2 {
-  background: #111;
-  border: #2722cd 2px solid;
-  padding: 1px 20px;
-  clip-path: polygon(
-    40px 0,
-    100% 0,
-    100% 100%,
-    0 100%
-  );
+.as-print-shadow-sm {
+  box-shadow: var(--as-shadow-print-sm);
 }
 
 @keyframes as-fade-up {
@@ -187,7 +239,7 @@ body {
 }
 
 .as-animate-in {
-  animation: as-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: as-fade-up 420ms var(--ease-emphasized) both;
 }
 
 .as-float {
@@ -195,10 +247,16 @@ body {
 }
 
 .as-modal-in {
-  animation: as-modal-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: as-modal-in var(--duration-default) var(--ease-emphasized) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-default: 0ms;
+    --duration-slow: 100ms;
+  }
+
   .as-animate-in,
   .as-float,
   .as-modal-in {
