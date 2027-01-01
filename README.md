@@ -30,6 +30,14 @@
 
 **AniStix** is an open-source anime sticker library for React and Next.js interfaces. It brings 62 expressive anime, manga, halftone, streetwear, and developer stickers into your app as tree-shakeable ESM components — with live customization, one-click TSX copy, and WebP/SVG downloads on the website.
 
+## Watch the Demo
+
+<p align="center">
+  <a href="./.github/assets/anistix-promo.mp4">
+    <img src="./.github/assets/anistix-promo-poster.webp" alt="Watch the 30-second AniStix demo video" width="720" />
+  </a>
+</p>
+
 ## Installation
 
 Install `anistix` with your preferred package manager:
