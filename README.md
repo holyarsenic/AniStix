@@ -33,9 +33,9 @@
 ## Watch the Demo
 
 <p align="center">
-  <a href="./.github/assets/anistix-promo.mp4">
-    <img src="./.github/assets/anistix-promo-poster.webp" alt="Watch the 30-second AniStix demo video" width="720" />
-  </a>
+  
+https://github.com/user-attachments/assets/804b5965-db54-4ce0-8d4e-bc252891ecdd
+
 </p>
 
 ## Installation
