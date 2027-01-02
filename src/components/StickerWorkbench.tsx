@@ -187,12 +187,14 @@ export function StickerWorkbench() {
     return STICKERS.filter((s) => {
       if (activePack !== "all" && s.pack !== activePack) return false;
       if (!q) return true;
-      return (
-        s.name.toLowerCase().includes(q) ||
-        s.componentName.toLowerCase().includes(q) ||
-        s.category.toLowerCase().includes(q) ||
-        s.pack.toLowerCase().includes(q)
-      );
+      const nameLower = s.name.toLowerCase();
+      const compLower = s.componentName.toLowerCase();
+      if (nameLower.includes(q) || compLower.includes(q)) return true;
+      if (q.length < 2) return false;
+      const packLabel =
+        PACKS.find((p) => p.id === s.pack)?.label.toLowerCase() ?? "";
+      const metaWords = `${s.category.toLowerCase()} ${packLabel}`.split(/[\s&/-]+/);
+      return metaWords.some((word) => word.startsWith(q));
     });
   }, [search, activePack]);
 
@@ -411,7 +413,7 @@ export function StickerWorkbench() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search stickers by name, pack, or keyword..."
               aria-label="Search stickers"
-              className="h-9 w-full rounded-xl border border-as-line-faint bg-as-canvas pl-9 pr-3 text-xs text-as-text-strong placeholder:text-as-text-faint focus:outline-2 focus:outline-offset-1 focus:outline-as-brand-cobalt"
+              className="h-9 w-full rounded-xl border border-as-line-faint bg-as-canvas pl-9 pr-3 text-xs text-as-text-strong placeholder:text-as-text-faint focus:border-[#09090b] focus:outline-none in-[.dark]:focus:border-white/75"
             />
           </div>
           <span className="shrink-0 px-1 font-mono text-[11px] text-as-text-faint">
